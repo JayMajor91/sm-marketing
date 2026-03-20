@@ -1,0 +1,31 @@
+{
+  "id": "20260312_013402",
+  "created_at": "2026-03-12T01:34:03.034699",
+  "topic": "AI Lead Generation System",
+  "hook": "Every marketer will be using this AI tool by 2027",
+  "hook_id": 20,
+  "hook_category": "fomo",
+  "num_slides": 7,
+  "slide_texts": [
+    "Every marketer will be using this AI tool by 2027",
+    "Step 1: AI Content Engine\nAuto-generates posts across platforms",
+    "Step 2: Lead Magnet\nAI-powered quiz or calculator captures emails",
+    "Step 3: Email Nurture\nAI writes personalized follow-up sequences",
+    "Step 4: Score & Convert\nAI identifies hottest leads for outreach",
+    "Running 24/7 while I sleep \ud83d\udca4",
+    "Build your own AI lead machine\n\nAI Enabled Marketer\nLink in bio \ud83d\udc46"
+  ],
+  "image_paths": [
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_01.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_02.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_03.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_04.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_05.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_06.png",
+    "/home/clawd/.openclaw/workspace/tiktok-automation/output/slideshows/slideshow_20260312_013402/slide_07.png"
+  ],
+  "status": "ready",
+  "uploaded": false,
+  "published": false,
+  "analytics": null
+}

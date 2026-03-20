@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimice Group | Bangkok's Premier Digital Marketing Agency</title>
+    <meta name="description" content="Award-winning digital agency in Bangkok. SEO, Google Ads & Social Media Ads — we don't just drive traffic, we drive revenue. No KPI, no pay.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6C3AE0;
+            --primary-light: #8B5CF6;
+            --primary-dark: #5224B5;
+            --accent: #00D4AA;
+            --accent-glow: rgba(0, 212, 170, 0.15);
+            --dark: #0A0A0F;
+            --dark-card: #12121A;
+            --dark-border: #1E1E2E;
+            --text: #E4E4E7;
+            --text-muted: #9CA3AF;
+            --white: #FFFFFF;
+            --gradient-primary: linear-gradient(135deg, #6C3AE0, #00D4AA);
+            --gradient-hero: linear-gradient(135deg, #0A0A0F 0%, #1A103A 50%, #0A0A0F 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 10, 15, 0.85);
+            border-bottom: 1px solid var(--dark-border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            background: var(--gradient-primary) !important;
+            color: var(--white) !important;
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(108, 58, 224, 0.4);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-hero);
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(108, 58, 224, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(108, 58, 224, 0.15);
+            border: 1px solid rgba(108, 58, 224, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--primary-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.5); }
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+            color: var(--white);
+        }
+
+        .hero h1 .gradient-text {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 58, 224, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--dark-border);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-light);
+            background: rgba(108, 58, 224, 0.1);
+        }
+
+        /* ===== GUARANTEE BANNER ===== */
+        .guarantee-banner {
+            background: linear-gradient(135deg, rgba(0, 212, 170, 0.1) 0%, rgba(108, 58, 224, 0.1) 100%);
+            border-top: 1px solid var(--dark-border);
+            border-bottom: 1px solid var(--dark-border);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .guarantee-banner p {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--accent);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .guarantee-banner p span {
+            color: var(--white);
+        }
+
+        /* ===== STATS ===== */
+        .stats {
+            padding: 5rem 2rem;
+            background: var(--dark);
+        }
+
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 16px;
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+        }
+
+        .stat-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--dark);
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(108, 58, 224, 0.15);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon.seo { background: rgba(108, 58, 224, 0.15); }
+        .service-icon.ads { background: rgba(0, 212, 170, 0.15); }
+        .service-icon.social { background: rgba(59, 130, 246, 0.15); }
+
+        .service-card h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            padding: 0.4rem 0;
+            color: var(--text);
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* ===== PROCESS ===== */
+        .process {
+            background: linear-gradient(180deg, var(--dark) 0%, var(--dark-card) 100%);
+        }
+
+        .process-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .process-step {
+            text-align: center;
+            padding: 2rem 1rem;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 0 auto 1.5rem;
+        }
+
+        .process-step h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.75rem;
+        }
+
+        .process-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== WHY US ===== */
+        .why-us {
+            background: var(--dark-card);
+        }
+
+        .why-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .why-card {
+            background: var(--dark);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            gap: 1.25rem;
+            transition: border-color 0.3s;
+        }
+
+        .why-card:hover {
+            border-color: var(--primary);
+        }
+
+        .why-icon {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(108, 58, 224, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .why-card h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .why-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* ===== RESULTS ===== */
+        .results {
+            background: var(--dark);
+        }
+
+        .results-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .result-card {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .result-metric {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .result-industry {
+            display: inline-block;
+            margin-top: 0.75rem;
+            font-size: 0.8rem;
+            background: rgba(0, 212, 170, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+
+        /* ===== FAQ ===== */
+        .faq {
+            background: var(--dark-card);
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--dark-border);
+        }
+
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.05rem;
+            font-weight: 600;
+            padding: 1.5rem 0;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: color 0.3s;
+        }
+
+        .faq-question:hover {
+            color: var(--primary-light);
+        }
+
+        .faq-question .icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+            color: var(--primary-light);
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+
+        .faq-item.active .faq-question .icon {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding-bottom: 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: var(--gradient-hero);
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(108, 58, 224, 0.2) 0%, transparent 70%);
+            top: -200px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 50%;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-content h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-content p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact {
+            background: var(--dark);
+        }
+
+        .contact-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-info h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-detail .detail-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(108, 58, 224, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .contact-detail h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-detail p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .contact-form {
+            background: var(--dark-card);
+            border: 1px solid var(--dark-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: var(--dark);
+            border: 1px solid var(--dark-border);
+            border-radius: 10px;
+            color: var(--white);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: var(--gradient-primary);
+            border: none;
+            border-radius: 12px;
+            color: var(--white);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(108, 58, 224, 0.4);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--dark-card);
+            border-top: 1px solid var(--dark-border);
+            padding: 3rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-copy {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(10, 10, 15, 0.97);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                padding: 2rem;
+                z-index: 999;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 1.2rem;
+            }
+
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .hamburger.active span:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .hero {
+                padding: 7rem 1.5rem 3rem;
+                min-height: auto;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.05rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .results-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-content h2 {
+                font-size: 1.8rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">MINIMICE <span>GROUP</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact" class="nav-cta">Get Free Audit →</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">Google Premier Partner • Award-Winning Agency</div>
+            <h1>We Don't Just Drive Traffic.<br><span class="gradient-text">We Drive Revenue.</span></h1>
+            <p>Bangkok's premier digital agency. SEO, Google Ads & Social Media — powered by AI-driven strategies that turn clicks into customers and searches into sales.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary">Get Your Free Audit →</a>
+                <a href="#services" class="btn-secondary">See Our Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Banner -->
+    <div class="guarantee-banner">
+        <p>🛡️ <span>Performance Guarantee:</span> If we don't hit your KPIs, you don't pay. That's how confident we are.</p>
+    </div>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item fade-in">
+                <div class="stat-number">30M+</div>
+                <div class="stat-label">Ad Spend Managed (THB)</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Clients Served</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">3x</div>
+                <div class="stat-label">Average ROAS</div>
+            </div>
+            <div class="stat-item fade-in">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Client Retention</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section class="services" id="services">
+        <div class="section-header">
+            <div class="section-label">Our Services</div>
+            <h2>Everything You Need to Dominate Online</h2>
+            <p>Three core services. One mission: grow your business faster than your competition.</p>
+        </div>
+        <div class="services-grid">
+            <!-- SEO -->
+            <div class="service-card fade-in">
+                <div class="service-icon seo">🔍</div>
+                <h3>AI-Powered SEO</h3>
+                <p>We don't do old-school SEO. Our AI-driven approach finds quick wins fast and builds long-term organic dominance that survives every algorithm update.</p>
+                <ul class="service-features">
+                    <li>AI Search & SGE optimization</li>
+                    <li>Technical SEO audits</li>
+                    <li>On-page & off-page strategy</li>
+                    <li>Local SEO for Thai market</li>
+                    <li>Content strategy & E-E-A-T</li>
+                    <li>Real-time performance dashboards</li>
+                </ul>
+            </div>
+
+            <!-- Google Ads -->
+            <div class="service-card fade-in">
+                <div class="service-icon ads">🎯</div>
+                <h3>Google Ads Management</h3>
+                <p>Certified Google Premier Partner. We've managed 30M+ THB in ad spend with AI-automated bidding and A/B tested landing pages that convert.</p>
+                <ul class="service-features">
+                    <li>Search, Display & Shopping campaigns</li>
+                    <li>Custom landing page creation</li>
+                    <li>AI-powered bid optimization</li>
+                    <li>A/B testing & conversion tracking</li>
+                    <li>Remarketing campaigns</li>
+                    <li>Real-time reporting dashboard</li>
+                </ul>
+            </div>
+
+            <!-- Social Media Ads -->
+            <div class="service-card fade-in">
+                <div class="service-icon social">📱</div>
+                <h3>Social Media Advertising</h3>
+                <p>From Facebook to TikTok, LINE to Instagram — we create scroll-stopping ads that capture attention and convert followers into paying customers.</p>
+                <ul class="service-features">
+                    <li>Facebook & Instagram Ads</li>
+                    <li>TikTok & LINE Ads</li>
+                    <li>Creative production & copywriting</li>
+                    <li>Audience targeting & lookalikes</li>
+                    <li>Multi-platform campaign management</li>
+                    <li>Monthly performance reports</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process" id="process">
+        <div class="section-header">
+            <div class="section-label">How We Work</div>
+            <h2>From Audit to Revenue in 4 Steps</h2>
+            <p>A proven, transparent process designed for results — not excuses.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step fade-in">
+                <div class="step-number">1</div>
+                <h4>Deep-Dive Audit</h4>
+                <p>We study your business, competitors, market, and current digital presence — inside and out.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">2</div>
+                <h4>Custom Strategy</h4>
+                <p>AI-powered keyword research, audience analysis, and a tailored growth roadmap for your business.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">3</div>
+                <h4>Execute & Optimize</h4>
+                <p>We launch campaigns, build landing pages, and continuously A/B test for maximum conversion.</p>
+            </div>
+            <div class="process-step fade-in">
+                <div class="step-number">4</div>
+                <h4>Report & Scale</h4>
+                <p>Real-time dashboards, monthly reviews, and strategic scaling to multiply your ROI.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us -->
+    <section class="why-us" id="why-us">
+        <div class="section-header">
+            <div class="section-label">Why Minimice</div>
+            <h2>What Sets Us Apart</h2>
+            <p>We're not just another agency. Here's why 200+ businesses trust us.</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card fade-in">
+                <div class="why-icon">🛡️</div>
+                <div>
+                    <h4>No KPI, No Pay Guarantee</h4>
+                    <p>If we don't hit the agreed-upon KPIs, you don't pay. We eat the risk so you don't have to.</p>
+                </div>
+            </div>
+            <div class="why-card fade-in">
+                <div class="why-icon">🤖</div>
+                <div>
+                    <h4>AI-First Approach</h4>
+                    <p>Proprietary AI tools for keyword research, bid optimization, and performance prediction — giving you an unfair advantage.</p>
+                </div>
+            </div>
+            <div class="why-card fade-in">
+                <div class="why-icon">📊</div>
+                <div>
+                    <h4>Real-Time Dashboards</h4>
+                    <p>No waiting for monthly reports. Track every click, conversion, and dollar in real-time through your custom dashboard.</p>
+                </div>
+            </div>
+            <div class="why-card fade-in">
+                <div class="why-icon">🏆</div>
+                <div>
+                    <h4>Award-Winning Team</h4>
+                    <p>Globally recognized expertise. Google Premier Partner certified with a team that lives and breathes digital marketing.</p>
+                </div>
+            </div>
+            <div class="why-card fade-in">
+                <div class="why-icon">🎯</div>
+                <div>
+                    <h4>Revenue-Focused, Not Vanity Metrics</h4>
+                    <p>We measure success by your revenue growth and ROAS — not just traffic numbers or keyword rankings.</p>
+                </div>
+            </div>
+            <div class="why-card fade-in">
+                <div class="why-icon">⚡</div>
+                <div>
+                    <h4>BlitZ Growth Strategy</h4>
+                    <p>Our proprietary BlitZ Strategy combines growth hacking with SEO and paid ads for rapid, compounding results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results" id="results">
+        <div class="section-header">
+            <div class="section-label">Proven Results</div>
+            <h2>Real Numbers, Real Growth</h2>
+            <p>Here's what happens when data-driven strategy meets relentless execution.</p>
+        </div>
+        <div class="results-grid">
+            <div class="result-card fade-in">
+                <div class="result-metric">+340%</div>
+                <div class="result-desc">Organic traffic increase in 6 months</div>
+                <div class="result-industry">E-Commerce</div>
+            </div>
+            <div class="result-card fade-in">
+                <div class="result-metric">4.2x</div>
+                <div class="result-desc">Return on ad spend (ROAS)</div>
+                <div class="result-industry">Real Estate</div>
+            </div>
+            <div class="result-card fade-in">
+                <div class="result-metric">-62%</div>
+                <div class="result-desc">Cost per lead reduction</div>
+                <div class="result-industry">Healthcare</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="section-header">
+            <div class="section-label">FAQ</div>
+            <h2>Common Questions</h2>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">
+                    How long before I see SEO results?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Most clients see initial improvements within 3-6 months. Our AI-powered approach identifies quick-win keywords early, so you'll see traffic signals much sooner than traditional SEO. Full results with significant revenue impact typically materialize within 6-12 months.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    What does "No KPI, No Pay" actually mean?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Before we start, we agree on specific, measurable KPIs — traffic targets, conversion rates, ROAS goals. If we don't hit them, you don't pay our management fee. We're that confident in our ability to deliver results.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    How is your approach different from other agencies?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Three things: (1) We use proprietary AI tools for analysis and optimization that most agencies don't have. (2) We focus on revenue and ROAS, not vanity metrics like traffic alone. (3) We put our money where our mouth is with our performance guarantee.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do you work with international clients?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>Absolutely. While we're based in Bangkok, we work with clients across Southeast Asia and globally. Our strategies are tailored to your target market whether that's local Thai, regional APAC, or worldwide audiences.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    What's your minimum contract length?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>We typically recommend a 6-month engagement for SEO to see meaningful results, and 3 months for paid ads. However, we're flexible — let's talk about what makes sense for your business and budget.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I track progress?
+                    <span class="icon">+</span>
+                </button>
+                <div class="faq-answer">
+                    <p>You'll have access to a real-time dashboard showing all key metrics — traffic, rankings, conversions, ad spend, and ROAS. Plus, you'll get monthly strategy calls to review performance and plan next steps.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to Grow? Let's Talk.</h2>
+            <p>Get a free, no-obligation audit of your digital presence. We'll show you exactly where you're leaving money on the table — and how to fix it.</p>
+            <a href="#contact" class="btn-primary">Get Your Free Audit →</a>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <div class="section-header">
+            <div class="section-label">Contact Us</div>
+            <h2>Let's Start Growing</h2>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3>Get in Touch</h3>
+                <div class="contact-detail">
+                    <div class="detail-icon">📍</div>
+                    <div>
+                        <h4>Office</h4>
+                        <p>CW Tower, Building A, Floor 17, Room A1701<br>Ratchadaphisek Road, Huai Khwang<br>Bangkok 10310, Thailand</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="detail-icon">📧</div>
+                    <div>
+                        <h4>Email</h4>
+                        <p>hello@minimicegroup.co.th</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="detail-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+66 (0) 2-XXX-XXXX</p>
+                    </div>
+                </div>
+                <div class="contact-detail">
+                    <div class="detail-icon">⏰</div>
+                    <div>
+                        <h4>Business Hours</h4>
+                        <p>Monday – Friday: 9:00 AM – 6:00 PM (ICT)</p>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" placeholder="you@company.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Service Interested In</label>
+                    <select>
+                        <option value="">Select a service...</option>
+                        <option value="seo">SEO & AI Search</option>
+                        <option value="google-ads">Google Ads</option>
+                        <option value="social">Social Media Ads</option>
+                        <option value="all">Full-Service Package</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Monthly Budget (THB)</label>
+                    <select>
+                        <option value="">Select range...</option>
+                        <option value="under-50k">Under 50,000</option>
+                        <option value="50k-100k">50,000 - 100,000</option>
+                        <option value="100k-300k">100,000 - 300,000</option>
+                        <option value="300k+">300,000+</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tell Us About Your Project</label>
+                    <textarea placeholder="What are your goals? What challenges are you facing?"></textarea>
+                </div>
+                <button type="submit" class="form-submit">Send Message →</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">MINIMICE <span>GROUP</span></a>
+            <ul class="footer-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#results">Results</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <p class="footer-copy">© 2026 Minimice Group. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-question').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const item = btn.parentElement;
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Form handling
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = '✓ Message Sent!';
+            btn.style.background = 'var(--accent)';
+            setTimeout(() => {
+                btn.textContent = 'Send Message →';
+                btn.style.background = '';
+                e.target.reset();
+            }, 3000);
+        });
+
+        // Nav background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                nav.style.background = 'rgba(10, 10, 15, 0.85)';
+            }
+        });
+    </script>
+</body>
+</html>

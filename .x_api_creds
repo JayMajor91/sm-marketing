@@ -1,0 +1,10 @@
+# X (Twitter) API Credentials
+# Consumer / API Key credentials
+# Received from Jay: 2026-03-15
+
+X_CONSUMER_KEY=gA2wh23FXN62xXVwTVB16LU6B
+X_CONSUMER_SECRET=iLMGtFXu4nX5ZHXgJbOumTRjkdhUzssu3qbx5I7obhEuuRhRqt
+
+# Note: Still need Access Token + Access Token Secret
+# Previous issue: permissions were Read-only, needed Read+Write
+# Previous issue: API credits depleted (402 error)

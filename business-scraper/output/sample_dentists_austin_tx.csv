@@ -1,0 +1,6 @@
+name,email,phone,website,address,industry,location,source,scraped_at
+Austin Family Dentistry,info@austinfamilydental.com,(512) 555-0101,https://austinfamilydental.com,1234 Main St Austin TX 78701,dentists,Austin TX,sample,2026-02-13T13:30:00
+Bright Smiles Dental,hello@brightsmilesdental.com,(512) 555-0202,https://brightsmilesdental.com,5678 Oak Ave Austin TX 78702,dentists,Austin TX,sample,2026-02-13T13:30:00
+Hill Country Dental Care,contact@hillcountrydental.com,(512) 555-0303,https://hillcountrydental.com,910 Elm Blvd Austin TX 78703,dentists,Austin TX,sample,2026-02-13T13:30:00
+South Austin Orthodontics,,(512) 555-0404,https://southaustinortho.com,2345 S Lamar Blvd Austin TX 78704,dentists,Austin TX,sample,2026-02-13T13:30:00
+Downtown Dental Studio,appointments@downtowndental.com,(512) 555-0505,https://downtowndental.com,789 Congress Ave Austin TX 78701,dentists,Austin TX,sample,2026-02-13T13:30:00

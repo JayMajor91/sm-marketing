@@ -1,0 +1,23 @@
+{
+  "name": "beginnerai-quiz",
+  "version": "1.0.0",
+  "description": "BeginnerAI Quiz - AI Proficiency Assessment for Marketers",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npx serve dist",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "ai",
+    "quiz",
+    "marketing",
+    "assessment",
+    "beginnerai"
+  ],
+  "author": "BeginnerAI",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  }
+}

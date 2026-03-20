@@ -1,0 +1,49 @@
+{
+  "source": "/home/clawd/.openclaw/workspace/video-clipper/input/OpenClaw video/videoplayback.mp4",
+  "processed_at": "2026-03-08T06:20:11.333482",
+  "clips": [
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_01_Fighting_at_the_Pyramids.mp4",
+      "title": "Fighting at the Pyramids!",
+      "score": 10,
+      "duration": 15,
+      "hook": "I was like, what? This is freaking iconic."
+    },
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_02_Epic_Fight_Announcement.mp4",
+      "title": "Epic Fight Announcement!",
+      "score": 9,
+      "duration": 15,
+      "hook": "It's going to be Riko Verhoeven versus Oleksandr Usyk for the WBC title!"
+    },
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_03_Rikos_Underdog_Mindset.mp4",
+      "title": "Riko's Underdog Mindset!",
+      "score": 9,
+      "duration": 15,
+      "hook": "Now the target is on somebody else's back."
+    },
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_04_Riko_Calls_Out_Anthony_Joshua.mp4",
+      "title": "Riko Calls Out Anthony Joshua!",
+      "score": 8,
+      "duration": 15,
+      "hook": "So let's go. I got it."
+    },
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_05_The_Money_Talks.mp4",
+      "title": "The Money Talks!",
+      "score": 8,
+      "duration": 15,
+      "hook": "I'm assuming that was better than the UFC offer."
+    },
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607/clip_06_Kickboxing_vs_Boxing_Debate.mp4",
+      "title": "Kickboxing vs. Boxing Debate!",
+      "score": 7,
+      "duration": 15,
+      "hook": "What is your response to those people who say you shouldn't get a WBC title fight?"
+    }
+  ],
+  "output_dir": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260308_061607"
+}

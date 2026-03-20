@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeginnerAI Resources - Your AI Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           BEGINNER AI - EDITORIAL REDESIGN
+           Economist-inspired, human-designed
+           ============================================ */
+
+        /* ============================================
+           DESIGN TOKENS
+           ============================================ */
+        :root {
+            /* Typography */
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* Type Scale */
+            --text-h1: clamp(2.5rem, 5vw, 3.75rem);
+            --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+            --text-h3: clamp(1.125rem, 2vw, 1.375rem);
+            --text-body: 1.0625rem;
+            --text-small: 0.875rem;
+            --text-meta: 0.8125rem;
+
+            /* Colors - Light Mode */
+            --bg: #FDFCFA;
+            --surface: #F8F6F3;
+            --text: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --muted: #6B6B6B;
+            --border: #E8E4DF;
+            --border-strong: #D4CFC8;
+            --primary: #B83B3B;
+            --primary-hover: #9A2E2E;
+            --primary-light: rgba(184, 59, 59, 0.08);
+            --ink-red: 184, 59, 59;
+            --accent: #C4956A;
+            --success: #2D7D46;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+
+            /* Layout */
+            --container-max: 1120px;
+            --container-narrow: 720px;
+            --measure: 65ch;
+
+            /* Radii */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Shadows */
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+            /* Transitions */
+            --transition-fast: 120ms ease;
+            --transition-normal: 200ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg: #1C1C1E;
+            --surface: #2C2C2E;
+            --text: #F5F3F0;
+            --text-secondary: #C9C5BF;
+            --muted: #8A8A8A;
+            --border: #3A3A3C;
+            --border-strong: #4A4A4C;
+            --primary: #D45454;
+            --primary-hover: #E06666;
+            --primary-light: rgba(212, 84, 84, 0.12);
+            --ink-red: 212, 84, 84;
+            --accent: #D4A574;
+            --success: #4ADE80;
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* System preference fallback */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1C1C1E;
+                --surface: #2C2C2E;
+                --text: #F5F3F0;
+                --text-secondary: #C9C5BF;
+                --muted: #8A8A8A;
+                --border: #3A3A3C;
+                --border-strong: #4A4A4C;
+                --primary: #D45454;
+                --primary-hover: #E06666;
+                --primary-light: rgba(212, 84, 84, 0.12);
+                --ink-red: 212, 84, 84;
+                --accent: #D4A574;
+                --success: #4ADE80;
+                --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+                --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: var(--text-h1);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: var(--text-h2);
+        }
+
+        h3 {
+            font-size: var(--text-h3);
+        }
+
+        p {
+            max-width: var(--measure);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Meta text - monospace accent */
+        .meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .container-narrow {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-4xl) 0;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-md) 0;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+
+        @supports (backdrop-filter: blur(12px)) {
+            .header {
+                background: rgba(253, 252, 250, 0.92);
+                backdrop-filter: blur(12px);
+            }
+            [data-theme="dark"] .header {
+                background: rgba(28, 28, 30, 0.92);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .header {
+                    background: rgba(28, 28, 30, 0.92);
+                }
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        /* Logo - Editorial Wordmark */
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-left: 2px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            padding: var(--space-sm);
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Hide icons based on theme */
+        .theme-toggle .icon-moon { display: block; }
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+            :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: var(--text-small);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow-subtle), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 59, 59, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            padding: var(--space-3xl) 0 var(--space-4xl);
+            text-align: center;
+        }
+
+        .hero-meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-title {
+            margin-bottom: var(--space-lg);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ============================================
+           RESOURCE CARDS
+           ============================================ */
+        .resources {
+            padding: var(--space-2xl) 0 var(--space-4xl);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: var(--space-xl);
+            margin-top: var(--space-2xl);
+        }
+
+        .resource-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-elevated);
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .resource-level {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .resource-title {
+            font-family: var(--font-serif);
+            font-size: var(--text-h3);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--text);
+        }
+
+        .resource-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+        }
+
+        .resource-highlights {
+            list-style: none;
+            margin-bottom: var(--space-lg);
+        }
+
+        .resource-highlights li {
+            position: relative;
+            padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+            font-size: var(--text-small);
+            color: var(--text-secondary);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .resource-highlights li:last-child {
+            border-bottom: none;
+        }
+
+        .resource-highlights li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .resource-cta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--space-lg);
+        }
+
+        .resource-link {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .resource-link:hover {
+            color: var(--primary-hover);
+        }
+
+        .resource-time {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            color: var(--muted);
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin: var(--space-3xl) 0;
+        }
+
+        .cta-section h3 {
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin: 0 auto var(--space-lg);
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            border-top: 1px solid var(--border);
+            padding: var(--space-xl) 0;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--muted);
+            font-size: var(--text-small);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 640px) {
+            .container, .container-narrow {
+                padding: 0 var(--space-md);
+            }
+
+            .header-nav {
+                gap: var(--space-md);
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .resource-card {
+                padding: var(--space-lg);
+            }
+
+            .resource-cta {
+                flex-direction: column;
+                gap: var(--space-md);
+                align-items: stretch;
+            }
+
+            .resource-link {
+                order: 1;
+                text-align: center;
+                padding: var(--space-sm) var(--space-md);
+                background: var(--primary-light);
+                border-radius: var(--radius-sm);
+            }
+
+            .resource-time {
+                order: 2;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="https://beginnerai-quiz.vercel.app" class="logo">BeginnerAI</a>
+                <nav class="header-nav">
+                    <a href="https://beginnerai-quiz.vercel.app" class="btn btn-secondary">← Back to Quiz</a>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container-narrow">
+                <div class="hero-meta">AI Learning Resources</div>
+                <h1 class="hero-title">Your AI Education Hub</h1>
+                <p class="hero-subtitle">Three comprehensive guides designed to take you from complete beginner to AI expert. Each resource is crafted for your specific skill level with practical examples and actionable advice.</p>
+            </div>
+        </section>
+
+        <section class="resources">
+            <div class="container">
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-level">Beginner Level</div>
+                        <h3 class="resource-title">Your AI Starting Point</h3>
+                        <p class="resource-description">Master the fundamentals with practical prompts and real-world examples. Perfect for complete beginners who want to use AI confidently in their daily work.</p>
+                        
+                        <ul class="resource-highlights">
+                            <li>What AI actually is (no technical jargon)</li>
+                            <li>Setting up ChatGPT step-by-step</li>
+                            <li>10 copy-paste prompts for everyday tasks</li>
+                            <li>Understanding different LLMs</li>
+                            <li>7-day challenge to build confidence</li>
+                        </ul>
+                        
+                        <div class="resource-cta">
+                            <a href="beginner.html" class="resource-link">Start Learning →</a>
+                            <span class="resource-time">15 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-level">Intermediate Level</div>
+                        <h3 class="resource-title">Level Up Your AI Game</h3>
+                        <p class="resource-description">Advanced prompting techniques, automation workflows, and content creation systems that save hours every week. For users ready to go beyond basic prompts.</p>
+                        
+                        <ul class="resource-highlights">
+                            <li>Advanced prompting (chain of thought, system prompts)</li>
+                            <li>Intro to automation tools (N8N, Make, Zapier)</li>
+                            <li>Build your first automated workflow</li>
+                            <li>Content repurposing strategies</li>
+                            <li>Connecting tools with APIs</li>
+                        </ul>
+                        
+                        <div class="resource-cta">
+                            <a href="intermediate.html" class="resource-link">Level Up →</a>
+                            <span class="resource-time">25 min read</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <div class="resource-level">Advanced Level</div>
+                        <h3 class="resource-title">Build Like a Pro</h3>
+                        <p class="resource-description">Create autonomous AI agents, orchestrate multiple tools, and build real products. This is where AI becomes your development partner, not just a chatbot.</p>
+                        
+                        <ul class="resource-highlights">
+                            <li>Building autonomous AI agents</li>
+                            <li>Multi-tool orchestration strategies</li>
+                            <li>Complete content pipeline automation</li>
+                            <li>Advanced N8N workflows</li>
+                            <li>Building products with Cursor, Replit, Lovable</li>
+                        </ul>
+                        
+                        <div class="resource-cta">
+                            <a href="advanced.html" class="resource-link">Go Pro →</a>
+                            <span class="resource-time">35 min read</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Want Weekly AI Builds?</h3>
+                    <p>These resources are just the beginning. Get weekly tutorials, tool reviews, and step-by-step builds delivered to your inbox.</p>
+                    <a href="https://beginnerai.beehiiv.com/subscribe" target="_blank" class="btn btn-primary">Subscribe to BeginnerAI Newsletter →</a>
+                    <p style="font-size: var(--text-small); color: var(--muted); margin-top: var(--space-md);">Join 10,000+ builders learning practical AI every week</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 BeginnerAI. Built with AI tools and human insight.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Theme toggle functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>

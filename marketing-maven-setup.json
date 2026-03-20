@@ -1,0 +1,18 @@
+{
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8485903546:AAHWwtbisqp9tVCX06789rN-hqmRqWqgFs4",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    },
+    "telegram-marketing": {
+      "enabled": true,
+      "dmPolicy": "pairing",
+      "botToken": "8512752563:AAHv0VVzl7AFFJzmP_1znxPefW6UW1Jr0bY",
+      "groupPolicy": "allowlist",
+      "streamMode": "partial"
+    }
+  }
+}

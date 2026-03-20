@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monfrigo — Luxury Silk Exfoliating Gloves | Natural Skincare Australia</title>
+<meta name="description" content="Handmade silk exfoliating gloves from Turkey. 100% natural, toxin-free. Removes dead skin, fake tan, ingrown hairs. Loved by 84+ customers. Free shipping over $65.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Jost',sans-serif;background:#faf8f5;color:#2c2622;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,248,245,0.92);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(44,38,34,0.06);padding:16px 0;transition:all .3s}
+.nav.scrolled{padding:12px 0}
+.nav-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;letter-spacing:.04em;color:#2c2622}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.8rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7a6e64;transition:color .3s}
+.nav-links a:hover{color:#b8906c}
+.nav-cta-btn{background:#2c2622;color:#faf8f5!important;padding:10px 24px;border-radius:40px;font-weight:500!important;transition:all .3s}
+.nav-cta-btn:hover{background:#b8906c;transform:translateY(-1px)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.nav-toggle span{display:block;width:22px;height:1.5px;background:#2c2622;margin:5px 0;transition:all .3s}
+@media(max-width:768px){
+  .nav-links{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(250,248,245,0.98);flex-direction:column;justify-content:center;align-items:center;gap:32px}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block;z-index:101}
+}
+
+/* CONTAINER */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}
+@media(max-width:768px){.section{padding:56px 0}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px;background:linear-gradient(135deg,#faf8f5 0%,#f3ece4 50%,#ede5db 100%);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-50%;right:-20%;width:80%;height:200%;background:radial-gradient(ellipse at center,rgba(184,144,108,0.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;text-align:center}}
+.hero-tag{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:#b8906c;margin-bottom:20px;padding:6px 16px;border:1px solid rgba(184,144,108,0.3);border-radius:2px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5.5vw,4rem);font-weight:500;color:#2c2622;line-height:1.15;margin-bottom:20px}
+.hero h1 em{font-style:italic;color:#b8906c}
+.hero-sub{font-size:1.05rem;color:#7a6e64;max-width:480px;line-height:1.7;margin-bottom:32px;font-weight:300}
+@media(max-width:900px){.hero-sub{margin:0 auto 32px}}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:900px){.hero-actions{justify-content:center}}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:40px;font-size:.85rem;font-weight:500;letter-spacing:.04em;cursor:pointer;border:none;transition:all .3s}
+.btn-dark{background:#2c2622;color:#faf8f5}
+.btn-dark:hover{background:#b8906c;transform:translateY(-2px);box-shadow:0 8px 24px rgba(184,144,108,0.25)}
+.btn-outline{background:transparent;color:#2c2622;border:1.5px solid rgba(44,38,34,0.2)}
+.btn-outline:hover{border-color:#b8906c;color:#b8906c}
+.hero-proof{margin-top:40px;display:flex;align-items:center;gap:16px}
+@media(max-width:900px){.hero-proof{justify-content:center}}
+.hero-stars{color:#b8906c;font-size:1.1rem;letter-spacing:2px}
+.hero-proof-text{font-size:.82rem;color:#7a6e64;font-weight:400}
+.hero-img{position:relative}
+.hero-img img{width:100%;max-width:500px;margin:0 auto;border-radius:8px}
+.hero-badge{position:absolute;bottom:20px;left:20px;background:rgba(250,248,245,0.95);backdrop-filter:blur(8px);padding:12px 20px;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.08)}
+.hero-badge-num{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#2c2622}
+.hero-badge-label{font-size:.68rem;color:#7a6e64;text-transform:uppercase;letter-spacing:.1em}
+
+/* TRUST BAR */
+.trust{background:#2c2622;padding:20px 0}
+.trust-inner{display:flex;justify-content:center;align-items:center;gap:40px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:.78rem;color:rgba(250,248,245,0.7);letter-spacing:.06em;text-transform:uppercase;font-weight:400}
+.trust-icon{font-size:1rem}
+
+/* BENEFITS */
+.benefits{background:#faf8f5}
+.section-header{text-align:center;margin-bottom:56px}
+.section-tag{font-size:.7rem;font-weight:600;letter-spacing:.25em;text-transform:uppercase;color:#b8906c;display:block;margin-bottom:12px}
+.section-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;color:#2c2622;margin-bottom:12px}
+.section-header p{color:#7a6e64;font-size:.95rem;max-width:520px;margin:0 auto;font-weight:300}
+.benefits-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+@media(max-width:900px){.benefits-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:480px){.benefits-grid{grid-template-columns:repeat(2,1fr)}}
+.benefit-card{text-align:center;padding:28px 16px}
+.benefit-icon{width:48px;height:48px;margin:0 auto 14px;border-radius:50%;background:rgba(184,144,108,0.08);display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.benefit-card h4{font-size:.82rem;font-weight:600;color:#2c2622;margin-bottom:4px}
+.benefit-card p{font-size:.72rem;color:#9a9088;font-weight:300}
+
+/* PRODUCTS */
+.products{background:#f3ece4}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.products-grid{grid-template-columns:1fr}}
+.product-card{background:#fff;border-radius:12px;overflow:hidden;transition:all .4s;border:1px solid rgba(44,38,34,0.04)}
+.product-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(44,38,34,0.08)}
+.product-img{width:100%;aspect-ratio:1;object-fit:cover;background:#f8f4f0}
+.product-info{padding:20px}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:#2c2622;margin-bottom:4px}
+.product-desc{font-size:.78rem;color:#9a9088;margin-bottom:12px;font-weight:300;line-height:1.5}
+.product-price{font-size:1rem;font-weight:600;color:#b8906c}
+.product-price small{font-size:.72rem;color:#9a9088;font-weight:400;margin-left:4px}
+.product-stock{font-size:.68rem;color:#c0392b;font-weight:500;margin-top:6px;text-transform:uppercase;letter-spacing:.08em}
+.product-cta{display:block;text-align:center;margin-top:14px;padding:10px;background:#2c2622;color:#faf8f5;border-radius:40px;font-size:.78rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:all .3s}
+.product-cta:hover{background:#b8906c}
+
+/* HOW IT WORKS */
+.how{background:#faf8f5}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+@media(max-width:768px){.how-grid{grid-template-columns:1fr;gap:32px}}
+.how-step{text-align:center;padding:0 16px}
+.how-num{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:rgba(184,144,108,0.2);line-height:1;margin-bottom:12px}
+.how-step h3{font-size:1rem;font-weight:600;color:#2c2622;margin-bottom:8px}
+.how-step p{font-size:.88rem;color:#7a6e64;font-weight:300;line-height:1.6}
+
+/* BEFORE/AFTER */
+.results{background:#f3ece4}
+.results-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:768px){.results-inner{grid-template-columns:1fr;gap:32px}}
+.results-img{border-radius:12px;overflow:hidden}
+.results-img img{width:100%;border-radius:12px}
+.results-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:500;color:#2c2622;margin-bottom:16px}
+.results-text p{color:#7a6e64;font-size:.95rem;line-height:1.7;margin-bottom:16px;font-weight:300}
+.results-list{list-style:none}
+.results-list li{padding:10px 0;border-bottom:1px solid rgba(184,144,108,0.12);font-size:.9rem;color:#2c2622;display:flex;align-items:center;gap:10px;font-weight:400}
+.results-list li::before{content:'✓';color:#b8906c;font-weight:700;font-size:.9rem}
+
+/* REVIEWS */
+.reviews{background:#faf8f5}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media(max-width:768px){.reviews-grid{grid-template-columns:1fr}}
+.review-card{background:#fff;padding:32px;border-radius:12px;border:1px solid rgba(44,38,34,0.04)}
+.review-stars{color:#b8906c;font-size:.9rem;letter-spacing:2px;margin-bottom:12px}
+.review-text{font-size:.9rem;color:#5a524a;line-height:1.7;margin-bottom:16px;font-style:italic;font-weight:300}
+.review-author{font-size:.78rem;font-weight:600;color:#2c2622}
+.review-date{font-size:.68rem;color:#9a9088}
+.review-summary{text-align:center;margin-bottom:48px}
+.review-big{font-family:'Cormorant Garamond',serif;font-size:4rem;font-weight:700;color:#2c2622;line-height:1}
+.review-big-stars{color:#b8906c;font-size:1.4rem;letter-spacing:3px;margin:8px 0}
+.review-big-label{font-size:.82rem;color:#7a6e64}
+
+/* HERO PRODUCT */
+.flagship{background:#2c2622;color:#faf8f5}
+.flagship-inner{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+@media(max-width:768px){.flagship-inner{grid-template-columns:1fr;gap:32px}}
+.flagship-img img{width:100%;max-width:460px;margin:0 auto;border-radius:12px}
+.flagship h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:500;margin-bottom:16px}
+.flagship p{color:rgba(250,248,245,0.65);font-size:.95rem;line-height:1.7;margin-bottom:20px;font-weight:300}
+.flagship-price{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#b8906c;margin-bottom:24px}
+.flagship .btn-gold{background:#b8906c;color:#faf8f5}
+.flagship .btn-gold:hover{background:#a07a58;transform:translateY(-2px)}
+
+/* SHIPPING */
+.shipping{background:#f3ece4}
+.shipping-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+@media(max-width:768px){.shipping-grid{grid-template-columns:1fr;gap:24px}}
+.ship-card{text-align:center;padding:32px 20px}
+.ship-icon{font-size:2rem;margin-bottom:12px}
+.ship-card h4{font-size:.9rem;font-weight:600;color:#2c2622;margin-bottom:6px}
+.ship-card p{font-size:.82rem;color:#7a6e64;font-weight:300}
+
+/* CTA */
+.final-cta{background:linear-gradient(135deg,#faf8f5,#f3ece4);text-align:center}
+.final-cta h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:500;color:#2c2622;margin-bottom:16px}
+.final-cta p{color:#7a6e64;font-size:1rem;max-width:480px;margin:0 auto 32px;font-weight:300}
+
+/* FOOTER */
+.footer{background:#2c2622;padding:48px 0;color:rgba(250,248,245,0.5)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:24px}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:#faf8f5}
+.footer-links{display:flex;gap:20px}
+.footer-links a{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;transition:color .3s}
+.footer-links a:hover{color:#b8906c}
+.footer-copy{width:100%;text-align:center;font-size:.7rem;margin-top:24px;padding-top:24px;border-top:1px solid rgba(250,248,245,0.06)}
+
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ANNOUNCEMENT */
+.announce{background:#b8906c;text-align:center;padding:10px 20px;font-size:.78rem;color:#fff;font-weight:500;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce">FREE SHIPPING ON ORDERS OVER $65 🤩 BUNDLE UP & SAVE</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Monfrigo</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#products">Shop</a>
+      <a href="#how">How It Works</a>
+      <a href="#reviews">Reviews</a>
+      <a href="https://www.monfrigo.com.au/collections/all" class="nav-cta-btn" target="_blank">Shop Now</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div class="fade-in">
+        <div class="hero-tag">Handmade in Turkey · 100% Pure Silk</div>
+        <h1 class="serif">Your Skin Deserves <em>Better</em> Than Chemicals</h1>
+        <p class="hero-sub">The Monfrigo Silk Exfoliating Glove removes dead skin, fake tan, and ingrown hairs — naturally. No chemicals. No toxins. Just pure silk and water.</p>
+        <div class="hero-actions">
+          <a href="https://www.monfrigo.com.au/products/monfrigo-silk-exfoliating-gloves" class="btn btn-dark" target="_blank">Shop Bestseller — $37.00</a>
+          <a href="#products" class="btn btn-outline">View All Products</a>
+        </div>
+        <div class="hero-proof">
+          <span class="hero-stars">★★★★★</span>
+          <span class="hero-proof-text">Loved by 84+ customers across Australia</span>
+        </div>
+      </div>
+      <div class="hero-img fade-in d2">
+        <img src="https://cdn.shopify.com/s/files/1/0311/7586/8552/files/Untitleddesign_30.png?v=1722492758" alt="Monfrigo Silk Exfoliating Gloves" loading="eager">
+        <div class="hero-badge">
+          <div class="hero-badge-num">#1 Bestseller</div>
+          <div class="hero-badge-label">Silk Exfoliating Gloves</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-inner">
+    <span class="trust-item"><span class="trust-icon">🌿</span> 100% Natural</span>
+    <span class="trust-item"><span class="trust-icon">🇹🇷</span> Handmade in Turkey</span>
+    <span class="trust-item"><span class="trust-icon">✈️</span> Worldwide Shipping</span>
+    <span class="trust-item"><span class="trust-icon">🧪</span> Toxin Free</span>
+    <span class="trust-item"><span class="trust-icon">❤️</span> All Skin Types</span>
+  </div>
+</div>
+
+<!-- BENEFITS -->
+<section class="benefits section" id="benefits">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Why Silk?</span>
+      <h2 class="serif">5 Reasons You'll Never Go Back</h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card fade-in d1">
+        <div class="benefit-icon">🧹</div>
+        <h4>Deep Clean</h4>
+        <p>Removes dead skin & fake tan instantly</p>
+      </div>
+      <div class="benefit-card fade-in d2">
+        <div class="benefit-icon">🛡️</div>
+        <h4>Protect</h4>
+        <p>Eliminates ingrown hairs & unclogs pores</p>
+      </div>
+      <div class="benefit-card fade-in d3">
+        <div class="benefit-icon">✨</div>
+        <h4>Stimulate</h4>
+        <p>Boosts circulation & collagen production</p>
+      </div>
+      <div class="benefit-card fade-in d4">
+        <div class="benefit-icon">🤍</div>
+        <h4>Smooth</h4>
+        <p>Evens skin tone & reduces cellulite</p>
+      </div>
+      <div class="benefit-card fade-in d1">
+        <div class="benefit-icon">💧</div>
+        <h4>Absorb</h4>
+        <p>Skincare absorbs deeper for a radiant glow</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products section" id="products">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Shop</span>
+      <h2 class="serif">Our Collection</h2>
+      <p>Handcrafted from the finest natural silk. Simple. Effective. Beautiful.</p>
+    </div>
+    <div class="products-grid">
+      <a href="https://www.monfrigo.com.au/products/monfrigo-silk-exfoliating-gloves" target="_blank" class="product-card fade-in d1">
+        <img class="product-img" src="https://cdn.shopify.com/s/files/1/0311/7586/8552/files/Untitleddesign_30.png?v=1722492758" alt="Monfrigo Silk Exfoliating Gloves" loading="lazy">
+        <div class="product-info">
+          <div class="product-name">Silk Exfoliating Gloves</div>
+          <div class="product-desc">Pure raw silk body mitt. Handmade in Turkey. Two sizes available.</div>
+          <div class="product-price">$37.00 <small>AUD</small></div>
+          <div class="product-cta">Shop Now →</div>
+        </div>
+      </a>
+      <a href="https://www.monfrigo.com.au/products/face-mitt" target="_blank" class="product-card fade-in d2">
+        <img class="product-img" src="https://cdn.shopify.com/s/files/1/0311/7586/8552/files/3.png?v=1755690046" alt="Monfrigo Silk Face Exfoliator" loading="lazy">
+        <div class="product-info">
+          <div class="product-name">Silk Face Exfoliator</div>
+          <div class="product-desc">Gentle face mitt for sensitive skin. Hypoallergenic. Anti-aging.</div>
+          <div class="product-price">$35.00 <small>AUD</small></div>
+          <div class="product-cta">Shop Now →</div>
+        </div>
+      </a>
+      <a href="https://www.monfrigo.com.au/products/monfrigo-skincare-fridge" target="_blank" class="product-card fade-in d3">
+        <img class="product-img" src="https://cdn.shopify.com/s/files/1/0311/7586/8552/products/001_855ecb0a-8420-4bda-96d6-2b76effe26a1.jpg?v=1651693334" alt="Monfrigo Skincare Fridge" loading="lazy">
+        <div class="product-info">
+          <div class="product-name">Skincare Fridge</div>
+          <div class="product-desc">4L dual-setting mini fridge. Keep your skincare cool & organized.</div>
+          <div class="product-price">$129.99 <small>AUD</small></div>
+          <div class="product-cta">Shop Now →</div>
+        </div>
+      </a>
+      <a href="https://www.monfrigo.com.au/products/dreamy-heavenly-headbands" target="_blank" class="product-card fade-in d4">
+        <img class="product-img" src="https://cdn.shopify.com/s/files/1/0311/7586/8552/files/Headband-LightGreen.jpg?v=1718611207" alt="Monfrigo Cloudy Headband" loading="lazy">
+        <div class="product-info">
+          <div class="product-name">Cloudy Headband</div>
+          <div class="product-desc">Terrycloth & sponge. Soft, comfy, fashionably cute.</div>
+          <div class="product-price">$15.00 <small>AUD</small></div>
+          <div class="product-cta">Shop Now →</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how section" id="how">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">Simple Ritual</span>
+      <h2 class="serif">How It Works</h2>
+      <p>Three steps to the smoothest skin of your life. No chemicals needed.</p>
+    </div>
+    <div class="how-grid">
+      <div class="how-step fade-in d1">
+        <div class="how-num">01</div>
+        <h3>Soak</h3>
+        <p>Soften your skin in the shower or bath for 5–10 minutes. No soap, no body wash — just warm water.</p>
+      </div>
+      <div class="how-step fade-in d2">
+        <div class="how-num">02</div>
+        <h3>Scrub</h3>
+        <p>Using the damp mitt, scrub in upward and downward strokes. Watch dead skin cells roll away. Satisfying.</p>
+      </div>
+      <div class="how-step fade-in d3">
+        <div class="how-num">03</div>
+        <h3>Glow</h3>
+        <p>Rinse with lukewarm water and moisturize. Your skin will feel like butter — soft, smooth, and radiant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE/AFTER -->
+<section class="results section">
+  <div class="container">
+    <div class="results-inner">
+      <div class="results-img fade-in">
+        <img src="https://cdn.shopify.com/s/files/1/0311/7586/8552/products/Monfrogobeforeandafter.jpg?v=1722492758" alt="Monfrigo before and after results" loading="lazy">
+      </div>
+      <div class="results-text fade-in d2">
+        <span class="section-tag">Real Results</span>
+        <h2 class="serif">See the Difference After One Use</h2>
+        <p>No photoshop. No filters. Just pure silk doing what chemicals can't — removing layers of dead skin cells naturally and gently.</p>
+        <ul class="results-list">
+          <li>Removes dead skin cells visibly in seconds</li>
+          <li>Strips fake tan evenly without patchiness</li>
+          <li>Eliminates ingrown hairs & prevents blackheads</li>
+          <li>Boosts blood circulation & collagen production</li>
+          <li>Suitable for all skin types including sensitive</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews section" id="reviews">
+  <div class="container">
+    <div class="review-summary fade-in">
+      <div class="review-big">4.9</div>
+      <div class="review-big-stars">★★★★★</div>
+      <div class="review-big-label">from 84+ verified reviews</div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card fade-in d1">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The gloves work wonders. Me and my family honestly can't live without it. Lifetime purchaser and supporter. Highly recommend, thank you Maryam."</div>
+        <div class="review-author">Mina</div>
+        <div class="review-date">January 2026</div>
+      </div>
+      <div class="review-card fade-in d2">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"I struggle with very sensitive skin. Until I tried Monfrigo and I am obsessed!! Not only is it amazing for exfoliating but perfect for anyone that has sensitive skin."</div>
+        <div class="review-author">Maysaa</div>
+        <div class="review-date">December 2025</div>
+      </div>
+      <div class="review-card fade-in d3">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"What a game changer in the shower! My skin has never felt so soft and glowy. Currently pregnant too, so it's been so beautiful to have this natural product."</div>
+        <div class="review-author">Despina P.</div>
+        <div class="review-date">September 2025</div>
+      </div>
+      <div class="review-card fade-in d1">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"This is the best tan removing mitt I have ever used. It does not cause friction, it visibly removes dead skin and tan. This is my second purchase."</div>
+        <div class="review-author">Elise G.</div>
+        <div class="review-date">September 2025</div>
+      </div>
+      <div class="review-card fade-in d2">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"I've been a Monfrigo user for over 4 years now. Quality is 100% silk and you can feel the difference between this and other exfoliating gloves."</div>
+        <div class="review-author">Samira K.</div>
+        <div class="review-date">September 2025</div>
+      </div>
+      <div class="review-card fade-in d3">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"I'm desperately waiting for these to come back in stock! It feels so satisfying to use and watching all those dead skin cells just rub off! By far the best!"</div>
+        <div class="review-author">N.M.</div>
+        <div class="review-date">June 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLAGSHIP -->
+<section class="flagship section">
+  <div class="container">
+    <div class="flagship-inner">
+      <div class="flagship-img fade-in">
+        <img src="https://cdn.shopify.com/s/files/1/0311/7586/8552/products/ExfoliatingMitt9.png?v=1722492758" alt="Monfrigo Silk Exfoliating Gloves" loading="lazy">
+      </div>
+      <div class="fade-in d2">
+        <span class="section-tag" style="color:#b8906c">Bestseller</span>
+        <h2 class="serif">Silk Exfoliating Gloves</h2>
+        <p>Handmade with pure raw silk fibers, tightly woven into a unique fabric inspired by the rituals of the Turkish hammam. Give yourself the spa experience in the comfort of your own home.</p>
+        <p>Available in two sizes with firm elastic band support. Suitable for all skin types. Lasts up to 6 months with proper care.</p>
+        <div class="flagship-price">$37.00 AUD</div>
+        <a href="https://www.monfrigo.com.au/products/monfrigo-silk-exfoliating-gloves" class="btn btn-gold" target="_blank">Add to Cart →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHIPPING -->
+<section class="shipping section">
+  <div class="container">
+    <div class="section-header fade-in">
+      <span class="section-tag">We've Got You</span>
+      <h2 class="serif">Shipping & Care</h2>
+    </div>
+    <div class="shipping-grid">
+      <div class="ship-card fade-in d1">
+        <div class="ship-icon">📦</div>
+        <h4>Fast Australian Shipping</h4>
+        <p>$8 flat rate standard. Free over $65. Same-day dispatch before 12pm AEST.</p>
+      </div>
+      <div class="ship-card fade-in d2">
+        <div class="ship-icon">🌏</div>
+        <h4>Worldwide Delivery</h4>
+        <p>We ship to most countries. 7–15 business days international. Tracking included.</p>
+      </div>
+      <div class="ship-card fade-in d3">
+        <div class="ship-icon">🤍</div>
+        <h4>Easy Care</h4>
+        <p>Rinse with hot water after use. Hang to air dry. Replace every 3 months for best results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta section">
+  <div class="container fade-in">
+    <h2 class="serif">Ready for the Smoothest Skin of Your Life?</h2>
+    <p>Join thousands of Australians who've ditched harsh chemicals for the natural power of pure silk.</p>
+    <a href="https://www.monfrigo.com.au/collections/all" class="btn btn-dark" target="_blank">Shop All Products →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <span class="footer-logo">Monfrigo</span>
+      <div class="footer-links">
+        <a href="https://www.monfrigo.com.au/collections/all" target="_blank">Shop</a>
+        <a href="https://www.monfrigo.com.au" target="_blank">Original Store</a>
+        <a href="mailto:hello@monfrigo.com.au">Contact</a>
+      </div>
+      <div class="footer-copy">© 2026 Monfrigo. All rights reserved. Handmade with love in Turkey 🇹🇷</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('scrolled',window.scrollY>50)});
+const toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+toggle.addEventListener('click',()=>{links.classList.toggle('open')});
+links.querySelectorAll('a').forEach(a=>{a.addEventListener('click',()=>links.classList.remove('open'))});
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible')})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

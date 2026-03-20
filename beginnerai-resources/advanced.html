@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Like a Pro - BeginnerAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           BEGINNER AI - EDITORIAL REDESIGN
+           Economist-inspired, human-designed
+           ============================================ */
+
+        /* ============================================
+           DESIGN TOKENS
+           ============================================ */
+        :root {
+            /* Typography */
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* Type Scale */
+            --text-h1: clamp(2.5rem, 5vw, 3.75rem);
+            --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+            --text-h3: clamp(1.125rem, 2vw, 1.375rem);
+            --text-body: 1.0625rem;
+            --text-small: 0.875rem;
+            --text-meta: 0.8125rem;
+
+            /* Colors - Light Mode */
+            --bg: #FDFCFA;
+            --surface: #F8F6F3;
+            --text: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --muted: #6B6B6B;
+            --border: #E8E4DF;
+            --border-strong: #D4CFC8;
+            --primary: #B83B3B;
+            --primary-hover: #9A2E2E;
+            --primary-light: rgba(184, 59, 59, 0.08);
+            --ink-red: 184, 59, 59;
+            --accent: #C4956A;
+            --success: #2D7D46;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+
+            /* Layout */
+            --container-max: 1120px;
+            --container-narrow: 720px;
+            --measure: 65ch;
+
+            /* Radii */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Shadows */
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+            /* Transitions */
+            --transition-fast: 120ms ease;
+            --transition-normal: 200ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg: #1C1C1E;
+            --surface: #2C2C2E;
+            --text: #F5F3F0;
+            --text-secondary: #C9C5BF;
+            --muted: #8A8A8A;
+            --border: #3A3A3C;
+            --border-strong: #4A4A4C;
+            --primary: #D45454;
+            --primary-hover: #E06666;
+            --primary-light: rgba(212, 84, 84, 0.12);
+            --ink-red: 212, 84, 84;
+            --accent: #D4A574;
+            --success: #4ADE80;
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* System preference fallback */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1C1C1E;
+                --surface: #2C2C2E;
+                --text: #F5F3F0;
+                --text-secondary: #C9C5BF;
+                --muted: #8A8A8A;
+                --border: #3A3A3C;
+                --border-strong: #4A4A4C;
+                --primary: #D45454;
+                --primary-hover: #E06666;
+                --primary-light: rgba(212, 84, 84, 0.12);
+                --ink-red: 212, 84, 84;
+                --accent: #D4A574;
+                --success: #4ADE80;
+                --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+                --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: var(--text-h1);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: var(--text-h2);
+        }
+
+        h3 {
+            font-size: var(--text-h3);
+        }
+
+        p {
+            max-width: var(--measure);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Meta text - monospace accent */
+        .meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .container-narrow {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-4xl) 0;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-md) 0;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+
+        @supports (backdrop-filter: blur(12px)) {
+            .header {
+                background: rgba(253, 252, 250, 0.92);
+                backdrop-filter: blur(12px);
+            }
+            [data-theme="dark"] .header {
+                background: rgba(28, 28, 30, 0.92);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .header {
+                    background: rgba(28, 28, 30, 0.92);
+                }
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        /* Logo - Editorial Wordmark */
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-left: 2px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            padding: var(--space-sm);
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Hide icons based on theme */
+        .theme-toggle .icon-moon { display: block; }
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+            :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: var(--text-small);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow-subtle), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 59, 59, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        /* ============================================
+           ARTICLE CONTENT
+           ============================================ */
+        .article {
+            padding: var(--space-2xl) 0 var(--space-4xl);
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-title {
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .article-content {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section h2 {
+            margin-bottom: var(--space-lg);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .section p {
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .section ul, .section ol {
+            margin-bottom: var(--space-lg);
+            padding-left: var(--space-xl);
+        }
+
+        .section li {
+            margin-bottom: var(--space-sm);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           AGENT ARCHITECTURE
+           ============================================ */
+        .agent-diagram {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .agent-layers {
+            display: grid;
+            gap: var(--space-md);
+        }
+
+        .agent-layer {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            position: relative;
+        }
+
+        .agent-layer::before {
+            content: '';
+            position: absolute;
+            top: var(--space-md);
+            left: var(--space-md);
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .agent-layer h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            padding-left: var(--space-lg);
+            color: var(--text);
+        }
+
+        .agent-layer p {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            line-height: 1.6;
+            margin: 0;
+            padding-left: var(--space-lg);
+        }
+
+        /* ============================================
+           CASE STUDY
+           ============================================ */
+        .case-study {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .case-study-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .case-study-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: var(--text-small);
+        }
+
+        .case-study h3 {
+            color: var(--primary);
+            margin: 0;
+        }
+
+        .case-study-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+        }
+
+        .stat-number {
+            font-family: var(--font-serif);
+            font-size: var(--text-h2);
+            font-weight: 600;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+        }
+
+        /* ============================================
+           CODE EXAMPLES
+           ============================================ */
+        .code-example {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin: var(--space-lg) 0;
+        }
+
+        .code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .code-title {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--text);
+            margin: 0;
+        }
+
+        .code-lang {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            color: var(--muted);
+        }
+
+        .code-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-small);
+            color: var(--text);
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* ============================================
+           TOOL STACK
+           ============================================ */
+        .tool-stack {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .stack-category {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        .stack-category h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--text);
+        }
+
+        .stack-tools {
+            display: grid;
+            gap: var(--space-sm);
+        }
+
+        .tool-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-sm) var(--space-md);
+            font-size: var(--text-small);
+        }
+
+        .tool-name {
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .tool-purpose {
+            color: var(--muted);
+            font-size: var(--text-meta);
+        }
+
+        /* ============================================
+           WORKFLOW DIAGRAM
+           ============================================ */
+        .workflow-diagram {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .workflow-steps {
+            display: grid;
+            gap: var(--space-lg);
+            position: relative;
+        }
+
+        .workflow-steps::before {
+            content: '';
+            position: absolute;
+            left: 16px;
+            top: 32px;
+            bottom: 32px;
+            width: 2px;
+            background: var(--border-strong);
+        }
+
+        .workflow-step {
+            display: flex;
+            gap: var(--space-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: var(--text-small);
+        }
+
+        .step-content {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin: var(--space-3xl) 0;
+        }
+
+        .cta-section h3 {
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin: 0 auto var(--space-lg);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 640px) {
+            .container, .container-narrow {
+                padding: 0 var(--space-md);
+            }
+
+            .article-content {
+                padding: 0 var(--space-md);
+            }
+
+            .header-nav {
+                gap: var(--space-md);
+            }
+
+            .case-study-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-stack {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-steps::before {
+                display: none;
+            }
+
+            .workflow-step {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="https://beginnerai-quiz.vercel.app" class="logo">BeginnerAI</a>
+                <nav class="header-nav">
+                    <a href="https://beginnerai-quiz.vercel.app" class="btn btn-secondary">← Back to Quiz</a>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <article class="article">
+            <div class="article-header">
+                <div class="article-meta">Advanced Level Resource</div>
+                <h1 class="article-title">Build Like a Pro</h1>
+                <p class="article-subtitle">Master autonomous AI agents, multi-tool orchestration, and product development. This is where AI becomes your development partner, not just a chatbot.</p>
+            </div>
+
+            <div class="article-content">
+                <section class="section">
+                    <h2>Building Autonomous AI Agents</h2>
+                    <p>Move beyond single-use prompts to agents that can reason, plan, and execute complex tasks independently. Think of them as AI employees that never sleep.</p>
+
+                    <div class="agent-diagram">
+                        <h3>Agent Architecture</h3>
+                        <div class="agent-layers">
+                            <div class="agent-layer">
+                                <h4>Decision Layer</h4>
+                                <p>Analyzes goals, breaks down tasks, chooses appropriate tools and strategies</p>
+                            </div>
+                            <div class="agent-layer">
+                                <h4>Memory Layer</h4>
+                                <p>Stores context, learns from past interactions, maintains conversation history</p>
+                            </div>
+                            <div class="agent-layer">
+                                <h4>Tool Layer</h4>
+                                <p>Accesses APIs, databases, web scraping, file systems, external services</p>
+                            </div>
+                            <div class="agent-layer">
+                                <h4>Execution Layer</h4>
+                                <p>Performs actions, handles errors, validates results, provides feedback</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Key Agent Capabilities:</strong></p>
+                    <ul>
+                        <li><strong>Goal Decomposition:</strong> Break complex objectives into actionable steps</li>
+                        <li><strong>Tool Selection:</strong> Choose the right tool for each task automatically</li>
+                        <li><strong>Error Recovery:</strong> Handle failures and adapt strategies in real-time</li>
+                        <li><strong>Self-Evaluation:</strong> Assess output quality and iterate if needed</li>
+                        <li><strong>Learning:</strong> Improve performance based on feedback and outcomes</li>
+                    </ul>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <h4 class="code-title">Simple Agent Framework</h4>
+                            <span class="code-lang">Python</span>
+                        </div>
+                        <div class="code-block">
+                            <pre>class AIAgent:
+    def __init__(self, goal, tools):
+        self.goal = goal
+        self.tools = tools
+        self.memory = []
+        self.plan = []
+    
+    def plan_task(self):
+        """Break down goal into steps"""
+        planning_prompt = f"""
+        Goal: {self.goal}
+        Available tools: {list(self.tools.keys())}
+        
+        Create a step-by-step plan to achieve this goal.
+        For each step, specify which tool to use.
+        """
+        self.plan = self.llm_call(planning_prompt)
+        
+    def execute_step(self, step):
+        """Execute a single step"""
+        tool_name = step['tool']
+        if tool_name in self.tools:
+            result = self.tools[tool_name].execute(step['action'])
+            self.memory.append({"step": step, "result": result})
+            return result
+        
+    def evaluate_progress(self):
+        """Check if goal is achieved"""
+        eval_prompt = f"""
+        Goal: {self.goal}
+        Progress so far: {self.memory}
+        
+        Is the goal achieved? If not, what should be the next step?
+        """
+        return self.llm_call(eval_prompt)</pre>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Multi-Tool Orchestration</h2>
+                    <p>The magic happens when you connect multiple AI tools and services into seamless workflows. Here's your professional toolkit:</p>
+
+                    <div class="tool-stack">
+                        <div class="stack-category">
+                            <h4>AI Models</h4>
+                            <div class="stack-tools">
+                                <div class="tool-item">
+                                    <span class="tool-name">Claude 3.5 Sonnet</span>
+                                    <span class="tool-purpose">Reasoning & Analysis</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">GPT-4</span>
+                                    <span class="tool-purpose">General Tasks</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Perplexity</span>
+                                    <span class="tool-purpose">Research & Web</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Midjourney</span>
+                                    <span class="tool-purpose">Image Generation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stack-category">
+                            <h4>Automation</h4>
+                            <div class="stack-tools">
+                                <div class="tool-item">
+                                    <span class="tool-name">N8N</span>
+                                    <span class="tool-purpose">Workflow Engine</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Make</span>
+                                    <span class="tool-purpose">Visual Automation</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Zapier</span>
+                                    <span class="tool-purpose">App Integration</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Webhooks</span>
+                                    <span class="tool-purpose">Real-time Triggers</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stack-category">
+                            <h4>APIs & Services</h4>
+                            <div class="stack-tools">
+                                <div class="tool-item">
+                                    <span class="tool-name">Airtable API</span>
+                                    <span class="tool-purpose">Database Operations</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Gmail API</span>
+                                    <span class="tool-purpose">Email Automation</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Slack API</span>
+                                    <span class="tool-purpose">Team Communication</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Twitter API</span>
+                                    <span class="tool-purpose">Social Media</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="stack-category">
+                            <h4>Development</h4>
+                            <div class="stack-tools">
+                                <div class="tool-item">
+                                    <span class="tool-name">Cursor</span>
+                                    <span class="tool-purpose">AI Code Editor</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Replit</span>
+                                    <span class="tool-purpose">Cloud Development</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Lovable</span>
+                                    <span class="tool-purpose">Full-Stack Apps</span>
+                                </div>
+                                <div class="tool-item">
+                                    <span class="tool-name">Vercel</span>
+                                    <span class="tool-purpose">Deployment</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>Orchestration Patterns:</strong></p>
+                    <ul>
+                        <li><strong>Sequential:</strong> Output of one tool becomes input of the next</li>
+                        <li><strong>Parallel:</strong> Multiple tools process different aspects simultaneously</li>
+                        <li><strong>Conditional:</strong> Tool selection based on previous results</li>
+                        <li><strong>Feedback Loops:</strong> Results fed back to improve earlier steps</li>
+                        <li><strong>Human-in-the-Loop:</strong> Manual approvals at critical decision points</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Case Study: Automating an Entire Content Pipeline</h2>
+                    <p>Real-world example: A fully automated content creation and distribution system that takes a single idea and turns it into 20+ pieces of content across multiple platforms.</p>
+
+                    <div class="case-study">
+                        <div class="case-study-header">
+                            <div class="case-study-icon">📊</div>
+                            <h3>Content Pipeline Performance</h3>
+                        </div>
+                        
+                        <div class="case-study-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">95%</span>
+                                <span class="stat-label">Time Reduction</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">20+</span>
+                                <span class="stat-label">Content Pieces</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">6</span>
+                                <span class="stat-label">Platforms</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2 hrs</span>
+                                <span class="stat-label">Total Time</span>
+                            </div>
+                        </div>
+                        
+                        <p><strong>Results:</strong> What used to take 40+ hours of manual work now completes in 2 hours with minimal human intervention. Quality remains high due to AI review steps and human approval checkpoints.</p>
+                    </div>
+
+                    <div class="workflow-diagram">
+                        <h3>Complete Pipeline Architecture</h3>
+                        <div class="workflow-steps">
+                            <div class="workflow-step">
+                                <div class="step-number">1</div>
+                                <div class="step-content">
+                                    <h4>Idea Input & Research</h4>
+                                    <p>Submit topic via Typeform → Claude researches and outlines → Perplexity gathers current data → Airtable stores research</p>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">2</div>
+                                <div class="step-content">
+                                    <h4>Master Content Creation</h4>
+                                    <p>GPT-4 writes comprehensive blog post → Claude reviews for quality → Grammarly API for editing → Store in content database</p>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">3</div>
+                                <div class="step-content">
+                                    <h4>Platform Adaptation</h4>
+                                    <p>N8N triggers 8 parallel workflows → Each adapts content for specific platform (Twitter, LinkedIn, YouTube, etc.) → Format optimization</p>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">4</div>
+                                <div class="step-content">
+                                    <h4>Visual Content Generation</h4>
+                                    <p>Midjourney creates blog images → Canva API generates social graphics → Video scripts for TikTok/Reels → Store in asset library</p>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">5</div>
+                                <div class="step-content">
+                                    <h4>Quality Review & Approval</h4>
+                                    <p>Claude reviews all content for brand consistency → Slack notification with preview links → Human approval via reaction → Content marked ready</p>
+                                </div>
+                            </div>
+
+                            <div class="workflow-step">
+                                <div class="step-number">6</div>
+                                <div class="step-content">
+                                    <h4>Scheduled Distribution</h4>
+                                    <p>Buffer/Hootsuite APIs schedule posts → WordPress publishes blog → Email newsletter via Beehiiv → Analytics tracking setup</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Advanced N8N: Webhooks, Error Handling, Conditional Logic</h2>
+                    <p>Master the advanced features that separate professional automation from basic workflows.</p>
+
+                    <h3>Webhook-Driven Workflows</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <h4 class="code-title">Dynamic Webhook Handler</h4>
+                            <span class="code-lang">N8N JSON</span>
+                        </div>
+                        <div class="code-block">
+                            <pre>{
+  "webhook_handler": {
+    "trigger": "webhook",
+    "path": "/content-request",
+    "method": "POST",
+    "authentication": "bearer_token",
+    "response_mode": "immediate",
+    "body_parser": {
+      "content_type": "application/json",
+      "schema_validation": true,
+      "required_fields": ["topic", "urgency", "platforms"]
+    }
+  },
+  "conditional_routing": {
+    "if": "{{ $json.urgency === 'high' }}",
+    "then": "priority_queue",
+    "else": "standard_queue"
+  }
+}</pre>
+                        </div>
+                    </div>
+
+                    <h3>Robust Error Handling</h3>
+                    <ul>
+                        <li><strong>Try-Catch Blocks:</strong> Wrap risky operations in error handling</li>
+                        <li><strong>Retry Logic:</strong> Automatic retries with exponential backoff</li>
+                        <li><strong>Fallback Strategies:</strong> Alternative workflows when primary fails</li>
+                        <li><strong>Dead Letter Queues:</strong> Store failed items for manual review</li>
+                        <li><strong>Alert Systems:</strong> Slack/email notifications for critical failures</li>
+                    </ul>
+
+                    <h3>Advanced Conditional Logic</h3>
+                    <div class="code-example">
+                        <div class="code-header">
+                            <h4 class="code-title">Smart Content Router</h4>
+                            <span class="code-lang">N8N Expression</span>
+                        </div>
+                        <div class="code-block">
+                            <pre>// Multi-condition routing
+if (
+  $json.word_count > 2000 && 
+  $json.sentiment_score > 0.7 && 
+  $json.topics.includes("AI")
+) {
+  return "premium_track";
+} else if (
+  $json.word_count > 1000 || 
+  $json.engagement_history > 1000
+) {
+  return "standard_track";
+} else {
+  return "basic_track";
+}</pre>
+                        </div>
+                    </div>
+
+                    <p><strong>Pro Tips for N8N Mastery:</strong></p>
+                    <ul>
+                        <li>Use environment variables for API keys and sensitive data</li>
+                        <li>Build modular workflows with sub-workflows for reusability</li>
+                        <li>Implement comprehensive logging for debugging</li>
+                        <li>Use data transformation nodes to clean and structure data</li>
+                        <li>Set up monitoring dashboards to track workflow performance</li>
+                    </ul>
+                </section>
+
+                <section class="section">
+                    <h2>Building Products with AI: Cursor, Replit, Lovable</h2>
+                    <p>Transform from consumer to creator. Build real products with AI-powered development tools that handle the heavy lifting.</p>
+
+                    <h3>Cursor: AI-Powered Code Editor</h3>
+                    <ul>
+                        <li><strong>Intelligent Autocomplete:</strong> Context-aware code suggestions</li>
+                        <li><strong>Natural Language Coding:</strong> Describe what you want, get working code</li>
+                        <li><strong>Code Explanation:</strong> Understand any codebase instantly</li>
+                        <li><strong>Bug Detection:</strong> AI identifies and fixes issues automatically</li>
+                        <li><strong>Refactoring:</strong> Improve code quality with AI suggestions</li>
+                    </ul>
+
+                    <h3>Replit: Cloud Development Platform</h3>
+                    <ul>
+                        <li><strong>Zero Setup:</strong> Start coding immediately in the browser</li>
+                        <li><strong>AI Collaborator:</strong> Pair program with AI assistant</li>
+                        <li><strong>Instant Deployment:</strong> Share apps with one click</li>
+                        <li><strong>Multiplayer Coding:</strong> Real-time collaboration</li>
+                        <li><strong>Database Integration:</strong> Built-in data storage</li>
+                    </ul>
+
+                    <h3>Lovable: Full-Stack App Generator</h3>
+                    <ul>
+                        <li><strong>Natural Language to App:</strong> Describe your app, get working prototype</li>
+                        <li><strong>Modern Stack:</strong> React, Node.js, databases automatically configured</li>
+                        <li><strong>Real-time Editing:</strong> Modify apps through conversation</li>
+                        <li><strong>Production Ready:</strong> Deploy to real URLs instantly</li>
+                        <li><strong>User Authentication:</strong> Login systems built automatically</li>
+                    </ul>
+
+                    <div class="code-example">
+                        <div class="code-header">
+                            <h4 class="code-title">Lovable App Prompt Example</h4>
+                            <span class="code-lang">Natural Language</span>
+                        </div>
+                        <div class="code-block">
+                            <pre>Build a task management app with these features:
+
+1. User login and registration
+2. Create, edit, and delete tasks
+3. Organize tasks into projects
+4. Due dates and priority levels
+5. Team collaboration - assign tasks to users
+6. Dashboard with progress charts
+7. Email notifications for deadlines
+8. Mobile-responsive design
+9. Dark mode toggle
+10. Export tasks to CSV
+
+Use a clean, modern design similar to Notion. 
+Include drag-and-drop functionality for task organization.
+Set up automated daily email summaries.</pre>
+                        </div>
+                    </div>
+
+                    <p><strong>Product Development Workflow:</strong></p>
+                    <ol>
+                        <li><strong>Ideation:</strong> Use Claude to refine and validate your app idea</li>
+                        <li><strong>Planning:</strong> Create detailed specifications and user stories</li>
+                        <li><strong>Prototyping:</strong> Build MVP with Lovable in minutes</li>
+                        <li><strong>Development:</strong> Enhance with Cursor for custom features</li>
+                        <li><strong>Testing:</strong> Deploy test versions on Replit</li>
+                        <li><strong>Launch:</strong> Production deployment with monitoring</li>
+                        <li><strong>Iterate:</strong> Use AI for continuous improvement</li>
+                    </ol>
+                </section>
+
+                <div class="cta-section">
+                    <h3>Join the AI Revolution</h3>
+                    <p>You now have the complete toolkit to build professional AI solutions. Ready to turn these skills into real products and systems?</p>
+                    <a href="https://beginnerai.beehiiv.com/subscribe" target="_blank" class="btn btn-primary">Subscribe to BeginnerAI Newsletter →</a>
+                    <p style="font-size: var(--text-small); color: var(--muted); margin-top: var(--space-md);">Weekly builds, tutorials, and AI tools that actually matter</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        // Theme toggle functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>

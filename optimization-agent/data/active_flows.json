@@ -1,0 +1,203 @@
+[
+  {
+    "id": "flow_email_discovery_20260215_083202",
+    "area": "email_discovery",
+    "system": "ryan_sales",
+    "name": "Improve Email Discovery Rate",
+    "description": "Increase the percentage of discovered leads that have valid email addresses",
+    "priority": "critical",
+    "created_at": "2026-02-15T08:32:02.194804",
+    "status": "in_progress",
+    "trigger_issue": {
+      "severity": "critical",
+      "area": "email_discovery",
+      "metric": "email_discovery_rate",
+      "current": 0.19424460431654678,
+      "target": 0.3,
+      "message": "Email discovery rate is 19.4% \u2014 below 30% target. 112 leads have no email.",
+      "suggestion": "Add secondary email discovery: try common patterns (info@, contact@, hello@) + domain-based guessing. Also try scraping LinkedIn profiles."
+    },
+    "steps": [
+      {
+        "action": "add_email_patterns",
+        "description": "Try common email patterns (info@, contact@, hello@, admin@) for leads with websites but no emails",
+        "script": "optimize_email_discovery.py",
+        "auto_executable": true
+      },
+      {
+        "action": "domain_guessing",
+        "description": "For leads with a business name but no website, try common domain patterns (.com, .co.uk, .net)",
+        "script": "optimize_email_discovery.py",
+        "auto_executable": true
+      },
+      {
+        "action": "contact_page_deep_scrape",
+        "description": "Deep scrape /contact, /about, /team, /staff pages for hidden email addresses",
+        "script": "optimize_email_discovery.py",
+        "auto_executable": true
+      }
+    ],
+    "expected_impact": {
+      "email_discovery_rate": "+15-25%",
+      "outreach_volume": "+30-50 emails/day"
+    },
+    "before_metrics": {
+      "email_discovery_rate": 0.19424460431654678
+    },
+    "after_metrics": {},
+    "progress": 0,
+    "completed_steps": [
+      "add_email_patterns"
+    ]
+  },
+  {
+    "id": "flow_lead_quality_20260215_083202",
+    "area": "lead_quality",
+    "system": "ryan_sales",
+    "name": "Improve Lead Scoring Accuracy",
+    "description": "Refine the AI readiness scoring to better identify high-value prospects",
+    "priority": "high",
+    "created_at": "2026-02-15T08:32:02.194812",
+    "status": "completed",
+    "trigger_issue": {
+      "severity": "high",
+      "area": "lead_quality",
+      "metric": "hot_lead_pct",
+      "current": 0.0,
+      "target": 0.1,
+      "message": "Only 0 HOT leads (0.0%) \u2014 below 10% target.",
+      "suggestion": "Refine lead scoring: weight website signals higher, add employee count data, check for recent hiring activity."
+    },
+    "steps": [
+      {
+        "action": "analyze_score_distribution",
+        "description": "Examine current score distribution and identify why no leads are scoring as HOT",
+        "script": "optimize_lead_scoring.py",
+        "auto_executable": true
+      },
+      {
+        "action": "calibrate_thresholds",
+        "description": "Adjust scoring thresholds based on actual response data",
+        "script": "optimize_lead_scoring.py",
+        "auto_executable": true
+      },
+      {
+        "action": "add_signals",
+        "description": "Add new scoring signals: social media presence, review count, employee growth",
+        "script": "optimize_lead_scoring.py",
+        "auto_executable": false
+      }
+    ],
+    "expected_impact": {
+      "hot_lead_pct": "+10-20%",
+      "reply_rate": "+2-5%"
+    },
+    "before_metrics": {
+      "hot_lead_pct": 0.0
+    },
+    "after_metrics": {},
+    "progress": 0,
+    "completed_steps": [
+      "analyze_score_distribution",
+      "calibrate_thresholds"
+    ],
+    "completed_at": "2026-02-15T08:32:03.878054"
+  },
+  {
+    "id": "flow_coverage_20260215_083202",
+    "area": "coverage",
+    "system": "ryan_sales",
+    "name": "Expand Industry & Geographic Coverage",
+    "description": "Ensure all configured industries and locations are being actively prospected",
+    "priority": "medium",
+    "created_at": "2026-02-15T08:32:02.194816",
+    "status": "in_progress",
+    "trigger_issue": {
+      "severity": "medium",
+      "area": "coverage",
+      "metric": "industries_active",
+      "current": 4,
+      "target": 10,
+      "message": "Only 4 industries active \u2014 targeting 10+.",
+      "suggestion": "Expand discovery rotation to cover more industries per cycle."
+    },
+    "steps": [
+      {
+        "action": "gap_analysis",
+        "description": "Compare configured targets vs actual coverage in lead database",
+        "script": "optimize_coverage.py",
+        "auto_executable": true
+      },
+      {
+        "action": "rebalance_rotation",
+        "description": "Adjust rotation to prioritize underserved industries/locations",
+        "script": "optimize_coverage.py",
+        "auto_executable": true
+      }
+    ],
+    "expected_impact": {
+      "industries_active": "+5-10",
+      "locations_active": "+20-30",
+      "lead_diversity": "Higher"
+    },
+    "before_metrics": {
+      "industries_active": 4
+    },
+    "after_metrics": {},
+    "progress": 0,
+    "completed_steps": [
+      "gap_analysis"
+    ]
+  },
+  {
+    "id": "flow_follow_up_20260222_023214",
+    "area": "follow_up",
+    "system": "ryan_sales",
+    "name": "Activate Follow-Up Sequences",
+    "description": "Ensure leads who don't respond get timely follow-ups",
+    "priority": "medium",
+    "created_at": "2026-02-22T02:32:14.972054",
+    "status": "in_progress",
+    "trigger_issue": {
+      "severity": "medium",
+      "area": "follow_up",
+      "metric": "stale_leads",
+      "current": 25,
+      "target": 0,
+      "message": "25 leads contacted but no follow-up sent (3+ days old).",
+      "suggestion": "Run follow-up cycle immediately. These leads are going cold."
+    },
+    "steps": [
+      {
+        "action": "identify_stale",
+        "description": "Find all leads contacted 3+ days ago without response and with fewer than 4 outreach attempts",
+        "script": "optimize_followups.py",
+        "auto_executable": true
+      },
+      {
+        "action": "queue_followups",
+        "description": "Queue follow-up emails (follow_up_1, follow_up_2, breakup) for stale leads",
+        "script": "optimize_followups.py",
+        "auto_executable": true
+      },
+      {
+        "action": "optimize_timing",
+        "description": "Analyze best send times based on industry and timezone for maximum open rates",
+        "script": "optimize_followups.py",
+        "auto_executable": false
+      }
+    ],
+    "expected_impact": {
+      "reply_rate": "+3-8%",
+      "meeting_rate": "+1-3%"
+    },
+    "before_metrics": {
+      "stale_leads": 25
+    },
+    "after_metrics": {},
+    "progress": 0,
+    "completed_steps": [
+      "identify_stale"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+  "processed_at": "2026-03-07T12:56:12.703705",
+  "clips": [
+    {
+      "path": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260307_125519/clip_01_The_Promise_of_Love.mp4",
+      "title": "The Promise of Love",
+      "score": 9,
+      "duration": 17.300000000000004,
+      "hook": "Never gonna give you up, never gonna let you down!"
+    }
+  ],
+  "output_dir": "/home/clawd/.openclaw/workspace/video-clipper/output/clips_20260307_125519"
+}

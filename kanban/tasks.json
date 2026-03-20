@@ -1,0 +1,65 @@
+{
+  "columns": {
+    "todo": {
+      "id": "todo",
+      "title": "To Do",
+      "tasks": []
+    },
+    "inprogress": {
+      "id": "inprogress",
+      "title": "In Progress",
+      "tasks": []
+    },
+    "done": {
+      "id": "done",
+      "title": "Done",
+      "tasks": [
+        {
+          "id": "1",
+          "content": "✅ Retell AI Pricing Document - Created with 200% markup",
+          "priority": "medium",
+          "assignee": "Cortez",
+          "completed": "2026-02-03T00:00:00Z"
+        },
+        {
+          "id": "2", 
+          "content": "✅ Voice AI Competitor Analysis - Real estate market research",
+          "priority": "medium",
+          "assignee": "Cortez",
+          "completed": "2026-02-03T00:00:00Z"
+        },
+        {
+          "id": "3",
+          "content": "✅ Treadmill Reminder Setup - Feb 4 at 11:00 AM Lisbon time",
+          "priority": "low",
+          "assignee": "Cortez", 
+          "completed": "2026-02-03T00:00:00Z"
+        },
+        {
+          "id": "4",
+          "content": "✅ Deploy Always-On Kanban Board - Live at port 8080 (SSH tunnel access)",
+          "priority": "high",
+          "assignee": "Cortez",
+          "completed": "2026-02-04T16:35:00Z",
+          "notes": "Accessible via SSH tunneling as confirmed by Jay"
+        },
+        {
+          "id": "5",
+          "content": "✅ AI Builder Content Strategy - 10k word comprehensive plan delivered",
+          "priority": "high",
+          "assignee": "Cortez",
+          "completed": "2026-02-04T16:57:00Z",
+          "deliverable": "/workspace/content-strategy-ai-builder.md"
+        },
+        {
+          "id": "6",
+          "content": "✅ Kanban Board Cleanup - Removed duplicates, synced with actual completed tasks",
+          "priority": "medium",
+          "assignee": "Cortez",
+          "completed": "2026-02-04T17:35:00Z",
+          "notes": "Board now accurately reflects conversation progress"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Readiness Calculator | SM Marketing</title>
+    <meta name="description" content="Discover how ready your business is for AI automation. Take our free 2-minute assessment and get personalized recommendations.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        surface: {
+                            base: '#0c0c14',
+                            raised: '#13131f',
+                            card: '#1a1a2a',
+                            border: '#252538',
+                            'border-hover': '#35355a',
+                        },
+                        accent: {
+                            DEFAULT: '#6366f1',
+                            muted: '#4f46e5',
+                            subtle: 'rgba(99, 102, 241, 0.12)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0c0c14; }
+        .accent-text { color: #6366f1; }
+        .btn-primary { background: #6366f1; transition: all 0.2s ease; }
+        .btn-primary:hover { background: #4f46e5; }
+        .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+        .progress-fill { background: #6366f1; transition: width 0.4s ease; }
+        .option-card { transition: all 0.15s ease; border: 1px solid #252538; cursor: pointer; }
+        .option-card:hover { border-color: #35355a; background: rgba(99, 102, 241, 0.04); }
+        .option-card.selected { border-color: #6366f1; background: rgba(99, 102, 241, 0.08); }
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+        .score-ring { animation: ringGrow 1.2s ease-out forwards; }
+        @keyframes ringGrow { from { stroke-dashoffset: 283; } }
+        input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2); }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c0c14; }
+        ::-webkit-scrollbar-thumb { background: #252538; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #35355a; }
+        .rec-icon { width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; background: rgba(99, 102, 241, 0.1); }
+        .rec-icon svg { width: 16px; height: 16px; stroke: #6366f1; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .option-indicator { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border-radius: 6px; background: #1a1a2a; border: 1px solid #252538; font-size: 12px; font-weight: 600; color: #6b7280; }
+        .option-card.selected .option-indicator { background: rgba(99, 102, 241, 0.15); border-color: #6366f1; color: #6366f1; }
+    </style>
+</head>
+<body class="min-h-screen text-white">
+
+    <div id="app" class="relative">
+
+        <!-- Header -->
+        <header class="py-6 px-4">
+            <div class="max-w-3xl mx-auto flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <span class="text-sm font-semibold text-gray-300">SM Marketing</span>
+                </div>
+                <span class="text-xs text-gray-600 hidden sm:block">AI Readiness Assessment</span>
+            </div>
+        </header>
+
+        <!-- Landing Screen -->
+        <section id="screen-landing" class="max-w-2xl mx-auto px-4 py-16 md:py-28">
+            <div class="text-center fade-in">
+                <p class="text-sm text-gray-500 mb-6 tracking-wide uppercase">Free 2-minute assessment</p>
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
+                    Is your business<br><span class="accent-text">ready for AI?</span>
+                </h1>
+                <p class="text-base text-gray-400 max-w-md mx-auto mb-12 leading-relaxed">
+                    Answer 10 quick questions about your operations and get a personalized readiness score with actionable next steps.
+                </p>
+                <button onclick="startQuiz()" class="btn-primary text-white font-medium text-sm px-8 py-3.5 rounded-lg inline-flex items-center gap-2">
+                    Start Assessment
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+                <div class="mt-16 flex items-center justify-center gap-8 text-xs text-gray-600">
+                    <span>10 questions</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                    <span>No cost</span>
+                    <span class="w-1 h-1 rounded-full bg-gray-700"></span>
+                    <span>Instant results</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="screen-quiz" class="max-w-2xl mx-auto px-4 py-8 hidden">
+            <!-- Progress Bar -->
+            <div class="mb-10">
+                <div class="flex justify-between items-center mb-2.5">
+                    <span class="text-xs text-gray-500">Question <span id="q-current">1</span> of <span id="q-total">10</span></span>
+                    <span id="q-percent" class="text-xs font-medium text-gray-500">0%</span>
+                </div>
+                <div class="w-full h-1 bg-surface-card rounded-full overflow-hidden">
+                    <div id="progress-bar" class="progress-fill h-full rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Question Container -->
+            <div id="question-container" class="fade-in">
+                <!-- Populated by JS -->
+            </div>
+
+            <!-- Navigation -->
+            <div class="flex justify-between items-center mt-10">
+                <button id="btn-back" onclick="prevQuestion()" class="text-gray-500 hover:text-gray-300 transition-colors flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 17l-5-5m0 0l5-5m-5 5h12"/></svg>
+                    Back
+                </button>
+                <button id="btn-next" onclick="nextQuestion()" disabled class="btn-primary text-white font-medium text-sm px-6 py-2.5 rounded-lg flex items-center gap-2">
+                    Next
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Email Capture Screen -->
+        <section id="screen-email" class="max-w-md mx-auto px-4 py-16 md:py-24 hidden">
+            <div class="fade-in">
+                <div class="text-center mb-8">
+                    <div class="w-12 h-12 mx-auto mb-5 rounded-xl bg-accent-subtle flex items-center justify-center">
+                        <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h2 class="text-2xl font-bold mb-2">Your results are ready</h2>
+                    <p class="text-sm text-gray-500">Enter your details to view your personalized report.</p>
+                </div>
+
+                <form id="email-form" onsubmit="submitEmail(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1.5">Full Name</label>
+                        <input type="text" id="input-name" required placeholder="Jane Smith" class="w-full px-3.5 py-2.5 bg-surface-raised border border-surface-border rounded-lg text-sm text-white placeholder-gray-600 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1.5">Work Email</label>
+                        <input type="email" id="input-email" required placeholder="jane@company.com" class="w-full px-3.5 py-2.5 bg-surface-raised border border-surface-border rounded-lg text-sm text-white placeholder-gray-600 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-gray-400 mb-1.5">Company Name</label>
+                        <input type="text" id="input-company" required placeholder="Acme Inc." class="w-full px-3.5 py-2.5 bg-surface-raised border border-surface-border rounded-lg text-sm text-white placeholder-gray-600 transition-all">
+                    </div>
+                    <button type="submit" class="btn-primary w-full text-white font-medium text-sm px-6 py-3 rounded-lg mt-2">
+                        View Results
+                    </button>
+                    <p class="text-xs text-gray-600 text-center mt-2">We respect your privacy. No spam.</p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Screen -->
+        <section id="screen-results" class="max-w-3xl mx-auto px-4 py-12 hidden">
+            <div class="fade-in">
+                <!-- Score Section -->
+                <div class="text-center mb-14">
+                    <p class="text-xs text-gray-500 uppercase tracking-wide mb-6">Your AI Readiness Score</p>
+                    <div class="relative inline-block mb-6">
+                        <svg class="w-40 h-40" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45" fill="none" stroke="#1a1a2a" stroke-width="5"/>
+                            <circle id="score-circle" cx="50" cy="50" r="45" fill="none" stroke="#6366f1" stroke-width="5" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283" transform="rotate(-90 50 50)" class="score-ring"/>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="score-number" class="text-4xl font-bold text-white">0</span>
+                            <span class="text-[10px] text-gray-600 mt-0.5">out of 100</span>
+                        </div>
+                    </div>
+                    <h2 id="score-level" class="text-2xl font-bold mb-2"></h2>
+                    <p id="score-tagline" class="text-sm text-gray-400 max-w-md mx-auto leading-relaxed"></p>
+                </div>
+
+                <!-- Score Breakdown -->
+                <div class="bg-surface-raised border border-surface-border rounded-xl p-6 mb-8">
+                    <h3 class="text-sm font-semibold mb-5 flex items-center gap-2 text-gray-300">
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Score Breakdown
+                    </h3>
+                    <div id="breakdown-bars" class="space-y-3.5">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Recommendations -->
+                <div class="mb-8">
+                    <h3 class="text-sm font-semibold mb-5 flex items-center gap-2 text-gray-300">
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                        Recommendations
+                    </h3>
+                    <div id="recommendations" class="grid gap-3 md:grid-cols-2">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Quick Wins -->
+                <div class="bg-surface-raised border border-surface-border rounded-xl p-6 mb-10">
+                    <h3 class="text-sm font-semibold mb-4 flex items-center gap-2 text-gray-300">
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        Quick Wins
+                    </h3>
+                    <div id="quick-wins" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- CTA -->
+                <div class="text-center bg-surface-raised border border-surface-border rounded-xl p-8 md:p-10">
+                    <h3 class="text-xl font-bold mb-2">Want a deeper analysis?</h3>
+                    <p class="text-sm text-gray-400 mb-6 max-w-sm mx-auto">Book a free 30-minute call. We'll review your score and map out a concrete plan.</p>
+                    <a href="https://calendly.com/smmarketing-agency/free-consultation" target="_blank" rel="noopener" class="btn-primary text-white font-medium text-sm px-7 py-3 rounded-lg inline-flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Book Free Consultation
+                    </a>
+                    <p class="text-xs text-gray-600 mt-3">No commitment required</p>
+                </div>
+
+                <!-- Footer -->
+                <div class="text-center mt-12 pb-8">
+                    <p class="text-gray-700 text-xs">&copy; 2026 SM Marketing</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+    // ===== QUESTIONS =====
+    const questions = [
+        {
+            id: 'industry',
+            category: 'Industry',
+            question: 'What industry is your business in?',
+            subtitle: 'This helps us tailor recommendations to your sector.',
+            options: [
+                { text: 'E-commerce / Retail', value: 10 },
+                { text: 'Professional Services', value: 8 },
+                { text: 'Healthcare / Medical', value: 7 },
+                { text: 'Real Estate', value: 8 },
+                { text: 'SaaS / Technology', value: 10 },
+                { text: 'Marketing / Agency', value: 9 },
+                { text: 'Manufacturing', value: 6 },
+                { text: 'Other', value: 5 }
+            ]
+        },
+        {
+            id: 'team_size',
+            category: 'Team Size',
+            question: 'How many people are on your team?',
+            subtitle: 'Team size affects which AI solutions will have the biggest impact.',
+            options: [
+                { text: 'Just me (Solo)', value: 6 },
+                { text: '2\u20135 employees', value: 8 },
+                { text: '6\u201320 employees', value: 10 },
+                { text: '21\u201350 employees', value: 10 },
+                { text: '51\u2013200 employees', value: 9 },
+                { text: '200+ employees', value: 8 }
+            ]
+        },
+        {
+            id: 'tech_stack',
+            category: 'Tech Stack',
+            question: 'How would you describe your current technology setup?',
+            subtitle: 'Your existing tools determine how quickly AI can be integrated.',
+            options: [
+                { text: 'Mostly manual \u2014 spreadsheets, paper, basic email', value: 2 },
+                { text: 'Some cloud tools \u2014 Google Workspace, basic CRM', value: 5 },
+                { text: 'Modern stack \u2014 CRM, project management, analytics', value: 8 },
+                { text: 'Advanced \u2014 APIs, integrations, automation already in place', value: 10 }
+            ]
+        },
+        {
+            id: 'manual_processes',
+            category: 'Manual Processes',
+            question: 'How much time does your team spend on repetitive tasks weekly?',
+            subtitle: 'Think data entry, email follow-ups, report generation, scheduling.',
+            options: [
+                { text: 'Less than 5 hours', value: 4 },
+                { text: '5\u201315 hours', value: 7 },
+                { text: '15\u201330 hours', value: 9 },
+                { text: '30+ hours \u2014 it\'s a huge bottleneck', value: 10 }
+            ]
+        },
+        {
+            id: 'data_collection',
+            category: 'Data Maturity',
+            question: 'How do you currently collect and store customer/business data?',
+            subtitle: 'AI systems need data to learn and deliver results.',
+            options: [
+                { text: 'No structured data collection', value: 2 },
+                { text: 'Basic \u2014 spreadsheets and email lists', value: 4 },
+                { text: 'Organized \u2014 CRM with customer history', value: 8 },
+                { text: 'Comprehensive \u2014 multiple data sources, clean and integrated', value: 10 }
+            ]
+        },
+        {
+            id: 'data_decisions',
+            category: 'Data Usage',
+            question: 'How often do you use data to make business decisions?',
+            subtitle: 'Data-driven cultures adopt AI faster and more successfully.',
+            options: [
+                { text: 'Rarely \u2014 mostly gut instinct', value: 2 },
+                { text: 'Sometimes \u2014 check metrics monthly', value: 5 },
+                { text: 'Often \u2014 weekly dashboards and KPIs', value: 8 },
+                { text: 'Always \u2014 real-time analytics drive every decision', value: 10 }
+            ]
+        },
+        {
+            id: 'ai_experience',
+            category: 'AI Experience',
+            question: 'Has your team used any AI tools before?',
+            subtitle: 'Prior experience affects implementation speed and adoption.',
+            options: [
+                { text: 'Never \u2014 AI is totally new to us', value: 2 },
+                { text: 'Dabbled \u2014 tried ChatGPT or basic tools', value: 5 },
+                { text: 'Active users \u2014 regularly use AI for content, research, etc.', value: 8 },
+                { text: 'Power users \u2014 AI embedded in multiple workflows', value: 10 }
+            ]
+        },
+        {
+            id: 'budget',
+            category: 'Budget',
+            question: 'What\'s your budget comfort level for AI & automation tools?',
+            subtitle: 'This helps us recommend solutions that fit your investment range.',
+            options: [
+                { text: 'Minimal \u2014 under $500/month', value: 4 },
+                { text: 'Moderate \u2014 $500\u2013$2,000/month', value: 7 },
+                { text: 'Significant \u2014 $2,000\u2013$5,000/month', value: 9 },
+                { text: 'Enterprise \u2014 $5,000+/month', value: 10 }
+            ]
+        },
+        {
+            id: 'goals',
+            category: 'Goals',
+            question: 'What\'s your primary goal with AI automation?',
+            subtitle: 'Knowing your focus helps us prioritize recommendations.',
+            options: [
+                { text: 'Save time on repetitive tasks', value: 8 },
+                { text: 'Generate more leads and sales', value: 9 },
+                { text: 'Improve customer experience', value: 8 },
+                { text: 'Reduce costs and increase margins', value: 7 },
+                { text: 'Scale without hiring more people', value: 10 },
+                { text: 'All of the above', value: 10 }
+            ]
+        },
+        {
+            id: 'timeline',
+            category: 'Timeline',
+            question: 'When are you looking to implement AI solutions?',
+            subtitle: 'Your timeline helps us determine urgency and approach.',
+            options: [
+                { text: 'Just exploring \u2014 no rush', value: 4 },
+                { text: 'Within the next 3 months', value: 7 },
+                { text: 'Within the next month', value: 9 },
+                { text: 'As soon as possible', value: 10 }
+            ]
+        }
+    ];
+
+    // ===== RECOMMENDATION SVG ICONS (inline) =====
+    const recIcons = {
+        wrench: '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>',
+        robot: '<svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><line x1="12" y1="7" x2="12" y2="11"/><circle cx="8" cy="16" r="1" fill="#6366f1" stroke="none"/><circle cx="16" cy="16" r="1" fill="#6366f1" stroke="none"/></svg>',
+        chart: '<svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+        database: '<svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>',
+        lightbulb: '<svg viewBox="0 0 24 24"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>',
+        target: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+        rocket: '<svg viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z"/><path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+        book: '<svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>'
+    };
+
+    // ===== STATE =====
+    let currentQuestion = 0;
+    let answers = {};
+    let userData = {};
+
+    // ===== NAVIGATION =====
+    function showScreen(id) {
+        document.querySelectorAll('[id^="screen-"]').forEach(s => s.classList.add('hidden'));
+        document.getElementById(`screen-${id}`).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+        currentQuestion = 0;
+        answers = {};
+        showScreen('quiz');
+        renderQuestion();
+    }
+
+    // ===== QUIZ LOGIC =====
+    const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    function renderQuestion() {
+        const q = questions[currentQuestion];
+        const container = document.getElementById('question-container');
+        const total = questions.length;
+
+        document.getElementById('q-current').textContent = currentQuestion + 1;
+        document.getElementById('q-total').textContent = total;
+
+        const pct = Math.round((currentQuestion / total) * 100);
+        document.getElementById('q-percent').textContent = `${pct}%`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
+
+        document.getElementById('btn-back').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+
+        const isLast = currentQuestion === total - 1;
+        const btnNext = document.getElementById('btn-next');
+        btnNext.innerHTML = isLast
+            ? 'See Results <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'
+            : 'Next <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>';
+
+        btnNext.disabled = !answers[q.id] && answers[q.id] !== 0;
+
+        const optionsHTML = q.options.map((opt, i) => `
+            <button onclick="selectOption('${q.id}', ${i}, ${opt.value})" class="option-card rounded-lg p-3.5 text-left flex items-center gap-3 w-full ${answers[q.id] === i ? 'selected' : ''}" role="option" aria-selected="${answers[q.id] === i}">
+                <span class="option-indicator">${letters[i]}</span>
+                <span class="text-sm text-gray-300">${opt.text}</span>
+                ${answers[q.id] === i ? '<svg class="w-4 h-4 text-accent ml-auto flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>' : ''}
+            </button>
+        `).join('');
+
+        container.innerHTML = `
+            <div class="fade-in">
+                <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-600 mb-3 block">${q.category}</span>
+                <h2 class="text-xl md:text-2xl font-semibold mb-1.5 text-gray-100">${q.question}</h2>
+                <p class="text-sm text-gray-500 mb-7">${q.subtitle}</p>
+                <div class="space-y-2" role="listbox">${optionsHTML}</div>
+            </div>
+        `;
+    }
+
+    function selectOption(qId, index, value) {
+        answers[qId] = index;
+        answers[qId + '_value'] = value;
+        renderQuestion();
+    }
+
+    function nextQuestion() {
+        const q = questions[currentQuestion];
+        if (answers[q.id] === undefined) return;
+
+        if (currentQuestion < questions.length - 1) {
+            currentQuestion++;
+            renderQuestion();
+        } else {
+            showScreen('email');
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            renderQuestion();
+        }
+    }
+
+    // ===== EMAIL CAPTURE =====
+    function submitEmail(e) {
+        e.preventDefault();
+        userData = {
+            name: document.getElementById('input-name').value,
+            email: document.getElementById('input-email').value,
+            company: document.getElementById('input-company').value
+        };
+        showResults();
+    }
+
+    // ===== RESULTS =====
+    function calculateScore() {
+        let total = 0;
+        let maxPossible = 0;
+        const categoryScores = {};
+
+        questions.forEach(q => {
+            const val = answers[q.id + '_value'] || 0;
+            const maxVal = Math.max(...q.options.map(o => o.value));
+            total += val;
+            maxPossible += maxVal;
+
+            categoryScores[q.category] = {
+                score: val,
+                max: maxVal,
+                percent: Math.round((val / maxVal) * 100)
+            };
+        });
+
+        const finalScore = Math.round((total / maxPossible) * 100);
+        return { finalScore, categoryScores };
+    }
+
+    function getLevel(score) {
+        if (score <= 30) return {
+            name: 'Beginner',
+            tagline: 'You\'re at the starting line \u2014 and that\'s fine. There\'s significant potential to transform your operations with AI.'
+        };
+        if (score <= 60) return {
+            name: 'Growing',
+            tagline: 'You\'ve built a solid foundation. The right AI strategy can meaningfully accelerate your growth from here.'
+        };
+        if (score <= 80) return {
+            name: 'Advanced',
+            tagline: 'You\'re ahead of most businesses. A few targeted AI implementations will put you in an elite position.'
+        };
+        return {
+            name: 'AI-Ready',
+            tagline: 'Your business is primed for AI. Advanced implementations will help you maximize your competitive advantage.'
+        };
+    }
+
+    function getRecommendations(score, categoryScores) {
+        const recs = [];
+
+        if (categoryScores['Tech Stack']?.percent < 60) {
+            recs.push({
+                icon: 'wrench',
+                title: 'Upgrade Your Tech Foundation',
+                desc: 'Move to cloud-based tools with API access. Platforms like HubSpot, Salesforce, or Monday.com integrate well with AI systems.',
+                priority: 'High'
+            });
+        }
+
+        if (categoryScores['Manual Processes']?.percent >= 60) {
+            recs.push({
+                icon: 'robot',
+                title: 'Automate Repetitive Tasks First',
+                desc: 'Your team spends significant time on manual work. Workflow automation with Zapier, Make, or custom AI agents can reclaim those hours.',
+                priority: 'High'
+            });
+        }
+
+        if (categoryScores['Data Maturity']?.percent < 60) {
+            recs.push({
+                icon: 'database',
+                title: 'Strengthen Data Collection',
+                desc: 'AI is only as good as your data. Set up proper CRM tracking, implement analytics, and build a structured data pipeline.',
+                priority: 'Medium'
+            });
+        }
+
+        if (categoryScores['Data Usage']?.percent < 60) {
+            recs.push({
+                icon: 'chart',
+                title: 'Build a Data-Driven Culture',
+                desc: 'Start tracking KPIs weekly. Set up dashboards for key metrics. Teams that use data make AI transitions smoother.',
+                priority: 'Medium'
+            });
+        }
+
+        if (categoryScores['AI Experience']?.percent < 50) {
+            recs.push({
+                icon: 'book',
+                title: 'Invest in AI Literacy',
+                desc: 'Train your team on AI fundamentals. Start with ChatGPT for daily tasks, then expand to specialized tools for your industry.',
+                priority: 'Medium'
+            });
+        }
+
+        if (categoryScores['Budget']?.percent >= 60) {
+            recs.push({
+                icon: 'lightbulb',
+                title: 'Invest in Custom AI Solutions',
+                desc: 'With your budget, custom AI agents and integrations deliver the highest ROI \u2014 chatbots, lead scoring, predictive analytics.',
+                priority: 'High'
+            });
+        }
+
+        if (score >= 70) {
+            recs.push({
+                icon: 'rocket',
+                title: 'Implement Advanced AI Workflows',
+                desc: 'You\'re ready for predictive analytics, AI content generation, intelligent customer segmentation, and autonomous workflow agents.',
+                priority: 'High'
+            });
+        }
+
+        if (recs.length < 4) {
+            recs.push({
+                icon: 'target',
+                title: 'Start with One Quick Win',
+                desc: 'Don\'t automate everything at once. Pick your biggest time-waster, automate that first, and build momentum from there.',
+                priority: 'Low'
+            });
+        }
+
+        return recs.slice(0, 4);
+    }
+
+    function getQuickWins(score, categoryScores) {
+        const wins = [];
+
+        if (score < 40) {
+            wins.push('Set up a free CRM (HubSpot) to start organizing customer data');
+            wins.push('Use ChatGPT to draft emails, social posts, and proposals \u2014 save 5+ hours/week');
+            wins.push('Automate your calendar booking with Calendly or Cal.com');
+        } else if (score < 70) {
+            wins.push('Connect your tools with Zapier or Make to eliminate manual data transfer');
+            wins.push('Add an AI chatbot to your website for 24/7 lead capture');
+            wins.push('Use AI-powered analytics to identify your highest-value customer segments');
+        } else {
+            wins.push('Deploy custom AI agents to handle customer support and lead qualification');
+            wins.push('Build predictive models for sales forecasting and inventory optimization');
+            wins.push('Create AI-driven personalization across your marketing funnel');
+        }
+
+        return wins;
+    }
+
+    function showResults() {
+        showScreen('results');
+
+        const { finalScore, categoryScores } = calculateScore();
+        const level = getLevel(finalScore);
+        const recs = getRecommendations(finalScore, categoryScores);
+        const wins = getQuickWins(finalScore, categoryScores);
+
+        // Animate score ring
+        const scoreCircle = document.getElementById('score-circle');
+        const circumference = 283;
+        const offset = circumference - (finalScore / 100) * circumference;
+        setTimeout(() => { scoreCircle.style.strokeDashoffset = offset; }, 100);
+
+        // Animate number
+        const scoreNum = document.getElementById('score-number');
+        let counter = 0;
+        const interval = setInterval(() => {
+            counter += 1;
+            scoreNum.textContent = counter;
+            if (counter >= finalScore) clearInterval(interval);
+        }, 20);
+
+        document.getElementById('score-level').innerHTML = `<span class="accent-text">${level.name}</span>`;
+        document.getElementById('score-tagline').textContent = level.tagline;
+
+        // Breakdown bars
+        const breakdownHTML = Object.entries(categoryScores).map(([cat, data]) => `
+            <div>
+                <div class="flex justify-between items-center mb-1">
+                    <span class="text-xs text-gray-400">${cat}</span>
+                    <span class="text-xs font-medium text-gray-500">${data.percent}%</span>
+                </div>
+                <div class="w-full h-1.5 bg-surface-base rounded-full overflow-hidden">
+                    <div class="h-full rounded-full bg-accent" style="width: ${data.percent}%; transition: width 0.8s ease 0.2s;"></div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('breakdown-bars').innerHTML = breakdownHTML;
+
+        // Recommendations
+        const recsHTML = recs.map(r => `
+            <div class="bg-surface-raised border border-surface-border rounded-xl p-4">
+                <div class="flex items-start gap-3">
+                    <div class="rec-icon">${recIcons[r.icon] || recIcons.target}</div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <h4 class="text-sm font-semibold text-gray-200">${r.title}</h4>
+                            <span class="text-[10px] px-1.5 py-0.5 rounded font-medium ${r.priority === 'High' ? 'bg-red-500/10 text-red-400' : r.priority === 'Medium' ? 'bg-yellow-500/10 text-yellow-400' : 'bg-green-500/10 text-green-400'}">${r.priority}</span>
+                        </div>
+                        <p class="text-xs text-gray-500 leading-relaxed">${r.desc}</p>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+        document.getElementById('recommendations').innerHTML = recsHTML;
+
+        // Quick wins
+        const winsHTML = wins.map((w, i) => `
+            <div class="flex items-start gap-3">
+                <span class="flex-shrink-0 w-5 h-5 rounded bg-accent-subtle flex items-center justify-center text-[10px] font-semibold text-accent">${i + 1}</span>
+                <p class="text-sm text-gray-400 leading-relaxed">${w}</p>
+            </div>
+        `).join('');
+        document.getElementById('quick-wins').innerHTML = winsHTML;
+    }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+Subject: Following up — {business_name}
+
+Hi {contact_name},
+
+I reached out last week about how {your_company} helps {industry} businesses in {location}. Just wanted to bump this in case it got buried.
+
+I know you're busy running {business_name}, so I'll keep it short:
+
+We've helped similar {industry} businesses [INSERT SPECIFIC RESULT - e.g., "increase revenue by 30%" or "save 15 hours per week on admin tasks"].
+
+If you're even a little curious, I'd love to chat for 15 minutes. No pitch, just ideas.
+
+Pick a time that works: {meeting_link}
+
+Either way, wishing {business_name} continued success!
+
+Best,
+{your_name}
+{your_company}
+{your_email}

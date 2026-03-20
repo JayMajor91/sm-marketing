@@ -1,0 +1,59 @@
+{
+  "channel": {
+    "name": "BeginnerAI",
+    "id": "UCNOlewjW01I18M_1w5oXp5g",
+    "tagline": "Learn AI from scratch",
+    "newsletter_url": "https://beginnerai.beehiiv.com",
+    "skool_url": "https://www.skool.com/the-ai-enabled-marketer"
+  },
+  "content": {
+    "niche": "AI tutorials for beginners",
+    "topics": [
+      "ChatGPT tips and tricks",
+      "Claude AI tutorials",
+      "AI automation with N8N",
+      "AI tools for productivity",
+      "AI for marketing",
+      "Prompt engineering basics",
+      "Free AI tools you should know",
+      "AI news explained simply",
+      "How to use AI at work",
+      "AI side hustles",
+      "No-code AI automation",
+      "AI image generation",
+      "AI writing tools",
+      "AI for small business",
+      "Future of AI explained"
+    ],
+    "style": "educational, friendly, practical",
+    "tone": "conversational, approachable, no jargon",
+    "target_audience": "beginners who want to learn AI but feel overwhelmed"
+  },
+  "video": {
+    "type": "faceless",
+    "resolution": [1920, 1080],
+    "fps": 24,
+    "duration_range": [300, 480],
+    "shorts_duration": [30, 60],
+    "background_music": false,
+    "subtitles": true
+  },
+  "upload": {
+    "daily_videos": 1,
+    "daily_shorts": 2,
+    "upload_time_utc": "14:00",
+    "default_tags": [
+      "AI tutorial", "artificial intelligence", "ChatGPT", "Claude AI",
+      "learn AI", "AI for beginners", "AI tools", "AI automation",
+      "no code AI", "beginner AI", "AI tips", "AI 2026"
+    ]
+  },
+  "cta": {
+    "primary": "Join 2000+ AI learners — subscribe to the BeginnerAI newsletter (link in description)",
+    "end_screen": "Subscribe and hit the bell for daily AI tutorials!",
+    "description_links": [
+      "📧 FREE Newsletter: {newsletter_url}",
+      "🎓 AI Community: {skool_url}"
+    ]
+  }
+}

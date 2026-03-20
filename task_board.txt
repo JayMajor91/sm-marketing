@@ -1,0 +1,15 @@
+🔴 HIGH PRIORITY TASKS
+-----------------------
+[No high priority tasks currently]
+
+🟠 MEDIUM PRIORITY TASKS
+-------------------------
+[No medium priority tasks currently]
+
+🟢 LOW PRIORITY TASKS
+----------------------
+[No low priority tasks currently]
+
+✅ COMPLETED TASKS
+------------------
+[No completed tasks yet]

@@ -1,0 +1,11 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/offer/page": "app/offer/page.js",
+  "/page": "app/page.js",
+  "/services/ai-outreach/page": "app/services/ai-outreach/page.js",
+  "/services/data-insights/page": "app/services/data-insights/page.js",
+  "/services/ai-chatbots/page": "app/services/ai-chatbots/page.js",
+  "/services/full-transformation/page": "app/services/full-transformation/page.js",
+  "/services/workflow-automation/page": "app/services/workflow-automation/page.js",
+  "/services/voice-ai/page": "app/services/voice-ai/page.js"
+}

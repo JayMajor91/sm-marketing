@@ -1,0 +1,47 @@
+{
+  "id": "stop_posting_nobody_sees",
+  "title": "Stop posting content nobody sees",
+  "hook": "Stop posting content\nnobody sees",
+  "slide_count": 7,
+  "slides": [
+    {
+      "headline": "Stop posting content\nnobody sees",
+      "subtitle": "Here's what actually works in 2026",
+      "file": "slide_01.png"
+    },
+    {
+      "headline": "1 \u2014 Hook in the first line",
+      "subtitle": "You have 0.5 seconds to stop the scroll",
+      "file": "slide_02.png"
+    },
+    {
+      "headline": "2 \u2014 Teach one thing clearly",
+      "subtitle": "Confused people don't follow or buy",
+      "file": "slide_03.png"
+    },
+    {
+      "headline": "3 \u2014 Use pattern interrupts",
+      "subtitle": "Break expectations to keep attention",
+      "file": "slide_04.png"
+    },
+    {
+      "headline": "4 \u2014 Post when they're online",
+      "subtitle": "Timing beats talent every time",
+      "file": "slide_05.png"
+    },
+    {
+      "headline": "5 \u2014 AI does the heavy lifting",
+      "subtitle": "Generate, schedule, optimize on autopilot",
+      "file": "slide_06.png"
+    },
+    {
+      "headline": "Want the full system?",
+      "subtitle": "AI Enabled Marketer \u2014 Link in bio \ud83d\udc46",
+      "file": "slide_07.png"
+    }
+  ],
+  "style": "illustrated_v2",
+  "created_at": "2026-03-12T11:26:22.520950",
+  "caption": "Stop posting content nobody sees \ud83e\udd16\n\n1\ufe0f\u20e3 Hook in the first line \u2014 you have 0.5 seconds to stop the scroll\n2\ufe0f\u20e3 Teach one thing clearly \u2014 confused people don't follow or buy\n3\ufe0f\u20e3 Use pattern interrupts \u2014 break expectations to keep attention\n4\ufe0f\u20e3 Post when they're online \u2014 timing beats talent every time\n5\ufe0f\u20e3 AI does the heavy lifting \u2014 generate, schedule, optimize on autopilot\n\nStop doing this manually. Let AI handle it.\n\nWant to build this yourself? Link in bio \ud83d\udc46\n\n#aimarketing #leadgeneration #artificialintelligence #marketingautomation #digitalmarketing #aitools #growthhacking #entrepreneurship #smallbusiness #marketingtips",
+  "caption_file": "caption.txt"
+}

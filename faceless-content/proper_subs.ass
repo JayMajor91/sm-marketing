@@ -1,0 +1,22 @@
+[Script Info]
+Title: Faceless
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Arial,85,&H00FFFFFF,&H000000FF,&H00000000,&HBE000000,-1,0,0,0,100,100,2,0,1,5,0,5,60,60,400,1
+Style: Hook,Arial,95,&H0000DDFF,&H000000FF,&H00000000,&HBE000000,-1,0,0,0,100,100,2,0,1,6,0,5,60,60,400,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.63,Hook,,0,0,0,,{\fad(250,150)}Are you using AI the wrong way?
+Dialogue: 0,0:00:02.63,0:00:05.26,Main,,0,0,0,,{\fad(250,150)}In 2026, most people still treat AI like a magic wand.
+Dialogue: 0,0:00:05.26,0:00:07.89,Main,,0,0,0,,{\fad(250,150)}They ask for answers instead of solutions.
+Dialogue: 0,0:00:07.89,0:00:10.52,Main,,0,0,0,,{\fad(250,150)}The real power lies in collaboration.
+Dialogue: 0,0:00:10.52,0:00:13.15,Main,,0,0,0,,{\fad(250,150)}People forget to feed AI context and creativity.
+Dialogue: 0,0:00:13.15,0:00:15.77,Main,,0,0,0,,{\fad(250,150)}Garbage in, garbage out.
+Dialogue: 0,0:00:15.77,0:00:18.40,Main,,0,0,0,,{\fad(250,150)}Unlock true potential by asking better questions.
+Dialogue: 0,0:00:18.40,0:00:21.03,Main,,0,0,0,,{\fad(250,150)}If you want results, think beyond commands.
+Dialogue: 0,0:00:21.03,0:00:23.66,Main,,0,0,0,,{\fad(250,150)}Start collaborating with AI today.

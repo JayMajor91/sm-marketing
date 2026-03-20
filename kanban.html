@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Cortez Kanban Board</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .board {
+            display: flex;
+            gap: 20px;
+        }
+        .column {
+            background-color: white;
+            border-radius: 5px;
+            width: 300px;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .column h2 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+        .task {
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            padding: 10px;
+            margin-bottom: 10px;
+            cursor: move;
+        }
+        .task.high-priority {
+            border-left: 5px solid red;
+        }
+        .task.medium-priority {
+            border-left: 5px solid orange;
+        }
+        .task.low-priority {
+            border-left: 5px solid green;
+        }
+        #todo h2 { border-bottom-color: #4CAF50; }
+        #in-progress h2 { border-bottom-color: #FF9800; }
+        #done h2 { border-bottom-color: #2196F3; }
+    </style>
+</head>
+<body>
+    <div class="board">
+        <div id="todo" class="column">
+            <h2>📝 To Do</h2>
+            <div class="task-container" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+        <div id="in-progress" class="column">
+            <h2>🔨 In Progress</h2>
+            <div class="task-container" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Tasks will be dynamically added here -->
+            </div>
+        </div>
+        <div id="done" class="column">
+            <h2>✅ Done</h2>
+            <div class="task-container" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <!-- Completed tasks will be added here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function createTask(title, priority) {
+            const task = document.createElement('div');
+            task.className = `task ${priority}-priority`;
+            task.draggable = true;
+            task.innerHTML = `
+                <strong>${title}</strong>
+                <p>Priority: ${priority.charAt(0).toUpperCase() + priority.slice(1)}</p>
+            `;
+            task.ondragstart = drag;
+            return task;
+        }
+
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.outerHTML);
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const taskContainer = ev.target.closest('.task-container');
+            
+            if (taskContainer) {
+                const newTask = document.createElement('div');
+                newTask.innerHTML = data;
+                taskContainer.appendChild(newTask.firstChild);
+                saveBoard();
+            }
+        }
+
+        function saveBoard() {
+            const boardState = {
+                todo: Array.from(document.querySelectorAll('#todo .task-container .task')).map(taskToObject),
+                inProgress: Array.from(document.querySelectorAll('#in-progress .task-container .task')).map(taskToObject),
+                done: Array.from(document.querySelectorAll('#done .task-container .task')).map(taskToObject)
+            };
+            localStorage.setItem('kanbanBoard', JSON.stringify(boardState));
+        }
+
+        function taskToObject(taskElement) {
+            return {
+                title: taskElement.querySelector('strong').textContent,
+                priority: taskElement.className.split(' ')[1].replace('-priority', '')
+            };
+        }
+
+        function loadBoard() {
+            const savedBoard = JSON.parse(localStorage.getItem('kanbanBoard'));
+            if (savedBoard) {
+                Object.keys(savedBoard).forEach(columnId => {
+                    const column = document.querySelector(`#${columnId.replace(/([A-Z])/g, '-$1').toLowerCase()} .task-container`);
+                    savedBoard[columnId].forEach(taskData => {
+                        const task = createTask(taskData.title, taskData.priority);
+                        column.appendChild(task);
+                    });
+                });
+            }
+        }
+
+        // Initialize the board
+        window.onload = loadBoard;
+    </script>
+</body>
+</html>

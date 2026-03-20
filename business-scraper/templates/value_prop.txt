@@ -1,0 +1,21 @@
+Subject: {industry} businesses in {location} are seeing [X]% growth
+
+Hi {contact_name},
+
+Did you know that {industry} businesses using [YOUR SOLUTION TYPE] are seeing an average of [X]% improvement in [METRIC]?
+
+I'm {your_name} from {your_company}, and we specialize in helping {industry} businesses like {business_name} achieve exactly that.
+
+Here's what we've done for businesses like yours:
+→ [RESULT 1 - e.g., "Increased online bookings by 45%"]
+→ [RESULT 2 - e.g., "Reduced no-shows by 60%"]  
+→ [RESULT 3 - e.g., "Grew revenue by $50K in 6 months"]
+
+I've put together some ideas specifically for {business_name} based in {location}. Would you be open to a quick call to walk through them?
+
+Book a 15-min slot here: {meeting_link}
+
+Looking forward to connecting,
+{your_name}
+{your_company}
+{your_email}

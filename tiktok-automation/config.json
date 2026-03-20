@@ -1,0 +1,43 @@
+{
+  "account": {
+    "platform": "tiktok",
+    "username": "the.ai.marketer3",
+    "niche": "AI tips for marketers",
+    "target_audience": "marketers wanting to leverage AI",
+    "cta": "Link in bio → AI Enabled Marketer Skool community"
+  },
+  "content": {
+    "slides_per_post": [3, 5, 7],
+    "image_size": {"width": 1080, "height": 1920},
+    "font_sizes": {"headline": 72, "body": 48, "cta": 56},
+    "colors": {
+      "backgrounds": ["#000000", "#1a1a2e", "#16213e", "#0f3460"],
+      "text_primary": "#FFFFFF",
+      "text_accent": "#00D4FF",
+      "cta_color": "#FF6B35"
+    },
+    "max_text_per_slide": 30,
+    "post_as_draft": true
+  },
+  "scheduling": {
+    "posts_per_day": 3,
+    "optimal_times_utc": ["11:00", "16:00", "21:00"],
+    "batch_size": 5
+  },
+  "hooks": {
+    "rotation_threshold": 5,
+    "min_views_to_evaluate": 1000,
+    "kill_threshold_percent": 20,
+    "boost_threshold_percent": 80
+  },
+  "analytics": {
+    "scrape_interval_hours": 12,
+    "metrics_tracked": ["views", "likes", "shares", "comments", "profile_visits", "saves"],
+    "evaluation_window_hours": 48
+  },
+  "skool": {
+    "community_name": "AI Enabled Marketer",
+    "signup_url": "https://www.skool.com/ai-enabled-marketer",
+    "price": "$29/mo"
+  }
+}

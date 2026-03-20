@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up Your AI Game - BeginnerAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           BEGINNER AI - EDITORIAL REDESIGN
+           Economist-inspired, human-designed
+           ============================================ */
+
+        /* ============================================
+           DESIGN TOKENS
+           ============================================ */
+        :root {
+            /* Typography */
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* Type Scale */
+            --text-h1: clamp(2.5rem, 5vw, 3.75rem);
+            --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+            --text-h3: clamp(1.125rem, 2vw, 1.375rem);
+            --text-body: 1.0625rem;
+            --text-small: 0.875rem;
+            --text-meta: 0.8125rem;
+
+            /* Colors - Light Mode */
+            --bg: #FDFCFA;
+            --surface: #F8F6F3;
+            --text: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --muted: #6B6B6B;
+            --border: #E8E4DF;
+            --border-strong: #D4CFC8;
+            --primary: #B83B3B;
+            --primary-hover: #9A2E2E;
+            --primary-light: rgba(184, 59, 59, 0.08);
+            --ink-red: 184, 59, 59;
+            --accent: #C4956A;
+            --success: #2D7D46;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+
+            /* Layout */
+            --container-max: 1120px;
+            --container-narrow: 720px;
+            --measure: 65ch;
+
+            /* Radii */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Shadows */
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+            /* Transitions */
+            --transition-fast: 120ms ease;
+            --transition-normal: 200ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg: #1C1C1E;
+            --surface: #2C2C2E;
+            --text: #F5F3F0;
+            --text-secondary: #C9C5BF;
+            --muted: #8A8A8A;
+            --border: #3A3A3C;
+            --border-strong: #4A4A4C;
+            --primary: #D45454;
+            --primary-hover: #E06666;
+            --primary-light: rgba(212, 84, 84, 0.12);
+            --ink-red: 212, 84, 84;
+            --accent: #D4A574;
+            --success: #4ADE80;
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* System preference fallback */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1C1C1E;
+                --surface: #2C2C2E;
+                --text: #F5F3F0;
+                --text-secondary: #C9C5BF;
+                --muted: #8A8A8A;
+                --border: #3A3A3C;
+                --border-strong: #4A4A4C;
+                --primary: #D45454;
+                --primary-hover: #E06666;
+                --primary-light: rgba(212, 84, 84, 0.12);
+                --ink-red: 212, 84, 84;
+                --accent: #D4A574;
+                --success: #4ADE80;
+                --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+                --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: var(--text-h1);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: var(--text-h2);
+        }
+
+        h3 {
+            font-size: var(--text-h3);
+        }
+
+        p {
+            max-width: var(--measure);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Meta text - monospace accent */
+        .meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .container-narrow {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-4xl) 0;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-md) 0;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+
+        @supports (backdrop-filter: blur(12px)) {
+            .header {
+                background: rgba(253, 252, 250, 0.92);
+                backdrop-filter: blur(12px);
+            }
+            [data-theme="dark"] .header {
+                background: rgba(28, 28, 30, 0.92);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .header {
+                    background: rgba(28, 28, 30, 0.92);
+                }
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        /* Logo - Editorial Wordmark */
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-left: 2px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            padding: var(--space-sm);
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Hide icons based on theme */
+        .theme-toggle .icon-moon { display: block; }
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+            :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: var(--text-small);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow-subtle), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 59, 59, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        /* ============================================
+           ARTICLE CONTENT
+           ============================================ */
+        .article {
+            padding: var(--space-2xl) 0 var(--space-4xl);
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-title {
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .article-content {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section h2 {
+            margin-bottom: var(--space-lg);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .section p {
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .section ul, .section ol {
+            margin-bottom: var(--space-lg);
+            padding-left: var(--space-xl);
+        }
+
+        .section li {
+            margin-bottom: var(--space-sm);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PROMPT CARDS
+           ============================================ */
+        .prompt-grid {
+            display: grid;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .prompt-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: border-color var(--transition-normal), transform var(--transition-normal);
+        }
+
+        .prompt-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .prompt-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+        }
+
+        .prompt-card .use-case {
+            font-size: var(--text-small);
+            color: var(--muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .prompt-text {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-small);
+            color: var(--text);
+            margin-bottom: var(--space-sm);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            font-size: var(--text-meta);
+            padding: 0.5rem 1rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ============================================
+           WORKFLOW STEPS
+           ============================================ */
+        .workflow-steps {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .workflow-step {
+            display: flex;
+            gap: var(--space-lg);
+            padding: var(--space-lg) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .workflow-step:last-child {
+            border-bottom: none;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-weight: 600;
+            font-size: var(--text-small);
+        }
+
+        .step-content h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+        }
+
+        .step-content p {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           CODE BLOCKS
+           ============================================ */
+        .code-block {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+            font-family: var(--font-mono);
+            font-size: var(--text-small);
+            color: var(--text);
+            overflow-x: auto;
+            margin: var(--space-md) 0;
+        }
+
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* ============================================
+           TOOL COMPARISON
+           ============================================ */
+        .tool-comparison {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            margin: var(--space-xl) 0;
+        }
+
+        .tool-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: border-color var(--transition-normal), transform var(--transition-normal);
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .tool-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--primary);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: #fff;
+            font-size: var(--text-small);
+        }
+
+        .tool-name {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            line-height: 1.6;
+            margin-bottom: var(--space-md);
+        }
+
+        .tool-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tool-features li {
+            position: relative;
+            padding-left: var(--space-lg);
+            padding-bottom: var(--space-xs);
+            font-size: var(--text-small);
+            color: var(--text-secondary);
+        }
+
+        .tool-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           CONTENT REPURPOSING GRID
+           ============================================ */
+        .repurpose-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--space-xl);
+            margin: var(--space-xl) 0;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+        }
+
+        .repurpose-source {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-lg);
+        }
+
+        .repurpose-source h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--primary);
+        }
+
+        .repurpose-outputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .output-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            text-align: center;
+            font-size: var(--text-small);
+            color: var(--text-secondary);
+            transition: border-color var(--transition-normal);
+        }
+
+        .output-item:hover {
+            border-color: var(--primary);
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin: var(--space-3xl) 0;
+        }
+
+        .cta-section h3 {
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin: 0 auto var(--space-lg);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 640px) {
+            .container, .container-narrow {
+                padding: 0 var(--space-md);
+            }
+
+            .article-content {
+                padding: 0 var(--space-md);
+            }
+
+            .header-nav {
+                gap: var(--space-md);
+            }
+
+            .repurpose-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tool-comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .workflow-step {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: var(--space-md);
+            }
+
+            .repurpose-outputs {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="https://beginnerai-quiz.vercel.app" class="logo">BeginnerAI</a>
+                <nav class="header-nav">
+                    <a href="https://beginnerai-quiz.vercel.app" class="btn btn-secondary">← Back to Quiz</a>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <article class="article">
+            <div class="article-header">
+                <div class="article-meta">Intermediate Level Resource</div>
+                <h1 class="article-title">Level Up Your AI Game</h1>
+                <p class="article-subtitle">Move beyond basic prompts to advanced techniques, automation workflows, and content creation systems that save hours every week.</p>
+            </div>
+
+            <div class="article-content">
+                <section class="section">
+                    <h2>Advanced Prompting Techniques</h2>
+                    <p>Basic prompts get basic results. Advanced prompts unlock AI's true potential. Here are three techniques that transform how AI responds to you:</p>
+
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <h4>Chain of Thought Prompting</h4>
+                            <div class="use-case">Complex problem solving, analysis, decision making</div>
+                            <div class="prompt-text">I need to [DESCRIBE YOUR PROBLEM]. Let's think through this step by step:
+
+1. First, let's break down the key components
+2. Then, analyze each component 
+3. Finally, synthesize a solution
+
+Walk me through your reasoning for each step.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>System Prompts</h4>
+                            <div class="use-case">Consistent tone, specialized roles, expertise</div>
+                            <div class="prompt-text">You are an expert [ROLE/PROFESSION] with 10 years of experience. Your responses should be:
+- Professional but accessible
+- Include specific examples
+- Reference industry best practices
+- End with actionable next steps
+
+[YOUR ACTUAL QUESTION HERE]</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Few-Shot Examples</h4>
+                            <div class="use-case">Consistent formatting, specific output style</div>
+                            <div class="prompt-text">Create content in this exact format:
+
+Example 1:
+Input: "Improve team communication"
+Output: "🎯 Goal: Enhanced team alignment
+📊 Metric: Daily standup completion rate
+🚀 Action: Implement 15-minute daily check-ins"
+
+Example 2:
+Input: "Reduce customer churn" 
+Output: "🎯 Goal: Improved retention
+📊 Metric: Monthly churn rate
+🚀 Action: Launch customer success program"
+
+Now do this for: "[YOUR INPUT]"</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+                    </div>
+
+                    <p><strong>Pro Tip:</strong> Combine these techniques. Start with a system prompt, use chain of thought for reasoning, and provide examples for format consistency.</p>
+                </section>
+
+                <section class="section">
+                    <h2>Introduction to Automation: N8N, Make, and Zapier</h2>
+                    <p>Stop doing repetitive tasks manually. Automation tools connect different apps and services, creating workflows that run without you.</p>
+
+                    <div class="tool-comparison">
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">N8N</div>
+                                <div class="tool-name">n8n</div>
+                            </div>
+                            <div class="tool-description">Open-source automation platform with visual workflow builder. Self-hosted or cloud.</div>
+                            <ul class="tool-features">
+                                <li>Free self-hosted option</li>
+                                <li>400+ integrations</li>
+                                <li>Custom code support</li>
+                                <li>Advanced data transformation</li>
+                                <li>Best for: Technical users, complex workflows</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">M</div>
+                                <div class="tool-name">Make (formerly Integromat)</div>
+                            </div>
+                            <div class="tool-description">Visual automation platform with powerful data manipulation and conditional logic.</div>
+                            <ul class="tool-features">
+                                <li>Generous free tier</li>
+                                <li>1000+ integrations</li>
+                                <li>Visual scenario builder</li>
+                                <li>Advanced filtering</li>
+                                <li>Best for: Complex automations, data processing</li>
+                            </ul>
+                        </div>
+
+                        <div class="tool-card">
+                            <div class="tool-header">
+                                <div class="tool-icon">Z</div>
+                                <div class="tool-name">Zapier</div>
+                            </div>
+                            <div class="tool-description">Largest automation platform with the most app integrations. Easiest to start with.</div>
+                            <ul class="tool-features">
+                                <li>5000+ integrations</li>
+                                <li>User-friendly interface</li>
+                                <li>Extensive templates</li>
+                                <li>Great documentation</li>
+                                <li>Best for: Beginners, quick setup</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p><strong>Which should you choose?</strong> Start with Zapier for simplicity, then move to Make for more power, or n8n for full control.</p>
+                </section>
+
+                <section class="section">
+                    <h2>Build Your First Workflow: Automated Email Responder</h2>
+                    <p>Let's build a real workflow that automatically responds to emails based on their content. We'll use Make (Integromat) for this example.</p>
+
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Set Up Gmail Trigger</h4>
+                                <p>Create a new scenario in Make. Add Gmail "Watch emails" module. Connect your Gmail account and set it to watch for new emails in your inbox.</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Add OpenAI Module</h4>
+                                <p>Add "OpenAI Create a chat completion" module. Connect your OpenAI API key (get one at platform.openai.com). This will analyze the incoming email.</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Configure the AI Prompt</h4>
+                                <p>In the OpenAI module, use this system prompt:</p>
+                                <div class="code-block">
+                                    <pre>Analyze this email and categorize it:
+- URGENT: Needs immediate response
+- QUESTION: Has questions to answer  
+- MEETING: Meeting request/scheduling
+- SPAM: Promotional or irrelevant
+- OTHER: General correspondence
+
+Email: {{1.content}}
+
+Respond with just the category and a 2-line suggested response.</pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Add Router for Categories</h4>
+                                <p>Add a Router module to handle different email types. Create branches for URGENT, QUESTION, MEETING, and OTHER. Set filters based on the AI's response.</p>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Configure Auto-Responses</h4>
+                                <p>For each branch, add a "Gmail Send an email" module with appropriate responses:</p>
+                                <ul>
+                                    <li>URGENT: Send to your phone via SMS + auto-reply acknowledging urgency</li>
+                                    <li>QUESTION: Send thoughtful response using AI suggestion</li>
+                                    <li>MEETING: Reply with calendar availability</li>
+                                    <li>OTHER: Send polite acknowledgment</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="workflow-step">
+                            <div class="step-number">6</div>
+                            <div class="step-content">
+                                <h4>Test and Refine</h4>
+                                <p>Test with different email types. Adjust the AI prompt and filters until categorization is accurate. Start with manual review before full automation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p><strong>⚠️ Important:</strong> Start with a "review before send" step. Only enable full automation once you're confident in the AI's accuracy.</p>
+                </section>
+
+                <section class="section">
+                    <h2>AI for Content Creation: Repurpose 1 Piece Into 10</h2>
+                    <p>The secret to consistent content creation: start with one solid piece and systematically transform it into multiple formats and platforms.</p>
+
+                    <div class="repurpose-grid">
+                        <div class="repurpose-source">
+                            <h4>Original Blog Post</h4>
+                            <p style="color: var(--text-secondary); font-size: var(--text-small);">"How to Build Better Habits: A Science-Based Approach"</p>
+                            <p style="color: var(--text-secondary); font-size: var(--text-small); margin-bottom: 0;">2,000 words, research-backed, with actionable tips</p>
+                        </div>
+                        
+                        <div class="repurpose-outputs">
+                            <div class="output-item">📧 Email Newsletter</div>
+                            <div class="output-item">🧵 Twitter Thread</div>
+                            <div class="output-item">📱 LinkedIn Post</div>
+                            <div class="output-item">📺 Video Script</div>
+                            <div class="output-item">🎧 Podcast Outline</div>
+                            <div class="output-item">📋 Infographic Text</div>
+                            <div class="output-item">📖 Instagram Carousel</div>
+                            <div class="output-item">✏️ Medium Article</div>
+                            <div class="output-item">💬 TikTok Script</div>
+                            <div class="output-item">📊 SlideShare Deck</div>
+                        </div>
+                    </div>
+
+                    <div class="prompt-card">
+                        <h4>Content Repurposing Prompt Template</h4>
+                        <div class="prompt-text">Transform this content for [PLATFORM]:
+
+Original content: [PASTE YOUR CONTENT]
+
+Platform: [Twitter/LinkedIn/TikTok/etc.]
+Format requirements:
+- [Character/time limits]
+- [Platform-specific features]
+- [Tone and style]
+
+Output requirements:
+- Hook in first line
+- 3-5 key points from original
+- Clear call-to-action
+- Platform-optimized hashtags
+
+Make it native to the platform while keeping core value.</div>
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                    </div>
+
+                    <p><strong>Pro workflow:</strong> Use this prompt 10 times with different platforms. Spend 1 hour creating 10 pieces of content from one original post.</p>
+                </section>
+
+                <section class="section">
+                    <h2>Connecting Tools: APIs Without Code</h2>
+                    <p>APIs let different tools talk to each other. You don't need to code—automation platforms handle the technical details. Here's how to connect popular tools:</p>
+
+                    <h3>Common API Connections</h3>
+                    <ul>
+                        <li><strong>Airtable + OpenAI:</strong> Automatically analyze and categorize database entries</li>
+                        <li><strong>Google Sheets + ChatGPT:</strong> Generate content based on spreadsheet data</li>
+                        <li><strong>Slack + AI:</strong> Auto-summarize long message threads</li>
+                        <li><strong>Calendly + AI:</strong> Generate personalized meeting prep documents</li>
+                        <li><strong>Typeform + AI:</strong> Analyze survey responses and create reports</li>
+                    </ul>
+
+                    <div class="prompt-card">
+                        <h4>API Integration Planning Prompt</h4>
+                        <div class="prompt-text">I want to connect [TOOL 1] with [TOOL 2] to [GOAL].
+
+Current manual process:
+1. [Step 1]
+2. [Step 2]
+3. [Step 3]
+
+Help me design an automated workflow:
+- What triggers should I use?
+- What data needs to be passed between tools?
+- What transformations are needed?
+- What error handling should I include?
+- What are potential failure points?
+
+Suggest the best automation platform for this use case.</div>
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                    </div>
+
+                    <p><strong>Getting API Keys:</strong> Most services have an "API" or "Integrations" section in settings. Look for "API Keys", "Webhooks", or "Developer Tools".</p>
+                </section>
+
+                <div class="cta-section">
+                    <h3>Ready to Build Like a Pro?</h3>
+                    <p>You now have intermediate AI skills. Ready for autonomous agents, multi-tool orchestration, and building actual products with AI?</p>
+                    <a href="https://beginnerai.beehiiv.com/subscribe" target="_blank" class="btn btn-primary">Subscribe to BeginnerAI Newsletter →</a>
+                    <p style="font-size: var(--text-small); color: var(--muted); margin-top: var(--space-md);">Weekly builds, tutorials, and AI tools that actually matter</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        // Theme toggle functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Copy prompt functionality
+        function copyPrompt(button) {
+            const promptText = button.previousElementSibling.textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.background = 'var(--success)';
+                button.style.color = '#fff';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                    button.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>

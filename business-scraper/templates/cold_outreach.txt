@@ -1,0 +1,20 @@
+Subject: Quick question for {business_name}
+
+Hi {contact_name},
+
+I came across {business_name} while researching {industry} businesses in {location}, and I was impressed by what you've built.
+
+I'm {your_name} from {your_company}. We help {industry} businesses like yours [INSERT YOUR VALUE PROPOSITION HERE - e.g., "get more customers through digital marketing" or "streamline operations and save 10+ hours per week"].
+
+I'd love to share a few ideas specifically for {business_name} — no strings attached.
+
+Would you be open to a quick 15-minute call this week?
+
+Here's my calendar if that's easier: {meeting_link}
+
+Best,
+{your_name}
+{your_company}
+{your_email}
+
+P.S. If this isn't relevant, just let me know and I won't follow up. 👍

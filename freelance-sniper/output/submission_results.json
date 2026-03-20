@@ -1,0 +1,66 @@
+{
+  "submitted": [],
+  "failed": [
+    {
+      "project_id": 40231998,
+      "slug": "Multilingual-Voice-Agent-Conversational",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"4df273fb22d3dc7d406bb98ba805805a\"}"
+    },
+    {
+      "project_id": 40228234,
+      "slug": "Need-Multi-Tenant-Chatbot-Agent",
+      "error": "{\"status\":\"error\",\"message\":\"You must be Verified by Freelancer to bid on projects $2500 USD  and over\",\"error_code\":\"ProjectExceptionCodes.RESTRICTED_FROM_BIDDING_PREMIUM_VERIFIED\",\"request_id\":\"cff1"
+    },
+    {
+      "project_id": 40234202,
+      "slug": "Agents-for-Marketing-Automation",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"d1967ce92f1edacee11cb4363cf153c2\"}"
+    },
+    {
+      "project_id": 40232004,
+      "slug": "Driven-Invoicing-CRM-Automation-System",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"60d6219db10e86251165debc8fcb60c2\"}"
+    },
+    {
+      "project_id": 40240854,
+      "slug": "Agent-Development",
+      "error": "{\"status\":\"error\",\"message\":\"You have already bid on that project.\",\"error_code\":\"ProjectExceptionCodes.DUPLICATE_BID\",\"request_id\":\"65fcaa6228f0c0584aabeabe1bff0ae5\"}"
+    },
+    {
+      "project_id": 40232106,
+      "slug": "Shopify-Automation-Expert-Gemini-API",
+      "error": "{\"status\":\"error\",\"message\":\"You have already bid on that project.\",\"error_code\":\"ProjectExceptionCodes.DUPLICATE_BID\",\"request_id\":\"d0441a4e848db4d37c2460a015c496a4\"}"
+    },
+    {
+      "project_id": 40226152,
+      "slug": "Zapier-Chatbot-Automation-Setup",
+      "error": "{\"status\":\"error\",\"message\":\"You have already bid on that project.\",\"error_code\":\"ProjectExceptionCodes.DUPLICATE_BID\",\"request_id\":\"8dc1669ebbbcf63f3a036ace75650ee6\"}"
+    },
+    {
+      "project_id": 40232799,
+      "slug": "Enterprise-Sales-Cold-Email-Campaign",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"f13acc2f32b45c22c354ac09b09d66e3\"}"
+    },
+    {
+      "project_id": 40232248,
+      "slug": "Complete-Digital-Marketing-Setup-for",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"db5c574f459124a721104e2da7db6614\"}"
+    },
+    {
+      "project_id": 40233262,
+      "slug": "Power-Automate-Workflow-Automation",
+      "error": "{\"status\":\"error\",\"message\":\"You must have at least 5 reviews, be on a Plus, Professional or Premier membership, or be Verified by Freelancer to bid on this project.\",\"error_code\":\"ProjectExceptionCod"
+    },
+    {
+      "project_id": 40233422,
+      "slug": "SaaS-Landing-Page-Social-Media",
+      "error": "{\"status\":\"error\",\"message\":\"You must have the required skills to bid on this project.\",\"error_code\":\"ProjectExceptionCodes.SKILLS_REQUIREMENT_NOT_MET\",\"request_id\":\"9a3ad1ea2c448f752257a5ae8282f438\"}"
+    },
+    {
+      "project_id": 40234009,
+      "slug": "Integration-Product-Lifecycle-Expert",
+      "error": "{\"status\":\"error\",\"message\":\"You have used all of your bids.\",\"error_code\":\"ProjectExceptionCodes.BID_LIMIT_EXCEEDED\",\"request_id\":\"d99c65752e9659c6be7997282f0b0ed8\"}"
+    }
+  ],
+  "skipped": []
+}

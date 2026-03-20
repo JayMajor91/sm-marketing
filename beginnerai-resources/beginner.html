@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your AI Starting Point - BeginnerAI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           BEGINNER AI - EDITORIAL REDESIGN
+           Economist-inspired, human-designed
+           ============================================ */
+
+        /* ============================================
+           DESIGN TOKENS
+           ============================================ */
+        :root {
+            /* Typography */
+            --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+
+            /* Type Scale */
+            --text-h1: clamp(2.5rem, 5vw, 3.75rem);
+            --text-h2: clamp(1.75rem, 3vw, 2.25rem);
+            --text-h3: clamp(1.125rem, 2vw, 1.375rem);
+            --text-body: 1.0625rem;
+            --text-small: 0.875rem;
+            --text-meta: 0.8125rem;
+
+            /* Colors - Light Mode */
+            --bg: #FDFCFA;
+            --surface: #F8F6F3;
+            --text: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --muted: #6B6B6B;
+            --border: #E8E4DF;
+            --border-strong: #D4CFC8;
+            --primary: #B83B3B;
+            --primary-hover: #9A2E2E;
+            --primary-light: rgba(184, 59, 59, 0.08);
+            --ink-red: 184, 59, 59;
+            --accent: #C4956A;
+            --success: #2D7D46;
+
+            /* Spacing */
+            --space-xs: 0.25rem;
+            --space-sm: 0.5rem;
+            --space-md: 1rem;
+            --space-lg: 1.5rem;
+            --space-xl: 2rem;
+            --space-2xl: 3rem;
+            --space-3xl: 4rem;
+            --space-4xl: 6rem;
+
+            /* Layout */
+            --container-max: 1120px;
+            --container-narrow: 720px;
+            --measure: 65ch;
+
+            /* Radii */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Shadows */
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.06);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.08);
+
+            /* Transitions */
+            --transition-fast: 120ms ease;
+            --transition-normal: 200ms ease;
+            --transition-slow: 350ms ease;
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg: #1C1C1E;
+            --surface: #2C2C2E;
+            --text: #F5F3F0;
+            --text-secondary: #C9C5BF;
+            --muted: #8A8A8A;
+            --border: #3A3A3C;
+            --border-strong: #4A4A4C;
+            --primary: #D45454;
+            --primary-hover: #E06666;
+            --primary-light: rgba(212, 84, 84, 0.12);
+            --ink-red: 212, 84, 84;
+            --accent: #D4A574;
+            --success: #4ADE80;
+            --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+            --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        /* System preference fallback */
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #1C1C1E;
+                --surface: #2C2C2E;
+                --text: #F5F3F0;
+                --text-secondary: #C9C5BF;
+                --muted: #8A8A8A;
+                --border: #3A3A3C;
+                --border-strong: #4A4A4C;
+                --primary: #D45454;
+                --primary-hover: #E06666;
+                --primary-light: rgba(212, 84, 84, 0.12);
+                --ink-red: 212, 84, 84;
+                --accent: #D4A574;
+                --success: #4ADE80;
+                --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.2);
+                --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+                --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.4);
+            }
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            font-size: var(--text-body);
+            line-height: 1.65;
+            color: var(--text);
+            background-color: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color var(--transition-slow), color var(--transition-slow);
+        }
+
+        /* ============================================
+           TYPOGRAPHY
+           ============================================ */
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: var(--text-h1);
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: var(--text-h2);
+        }
+
+        h3 {
+            font-size: var(--text-h3);
+        }
+
+        p {
+            max-width: var(--measure);
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        /* Meta text - monospace accent */
+        .meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+        }
+
+        /* ============================================
+           LAYOUT
+           ============================================ */
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .container-narrow {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        section {
+            padding: var(--space-4xl) 0;
+        }
+
+        /* ============================================
+           HEADER
+           ============================================ */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--bg);
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-md) 0;
+            transition: background-color var(--transition-slow), border-color var(--transition-slow);
+        }
+
+        @supports (backdrop-filter: blur(12px)) {
+            .header {
+                background: rgba(253, 252, 250, 0.92);
+                backdrop-filter: blur(12px);
+            }
+            [data-theme="dark"] .header {
+                background: rgba(28, 28, 30, 0.92);
+            }
+            @media (prefers-color-scheme: dark) {
+                :root:not([data-theme="light"]) .header {
+                    background: rgba(28, 28, 30, 0.92);
+                }
+            }
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        /* Logo - Editorial Wordmark */
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            transition: color var(--transition-fast);
+        }
+
+        .logo::after {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-left: 2px;
+        }
+
+        .logo:hover {
+            color: var(--primary);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: none;
+            border: none;
+            padding: var(--space-sm);
+            cursor: pointer;
+            color: var(--muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast), background var(--transition-fast);
+        }
+
+        .theme-toggle:hover {
+            color: var(--text);
+            background: var(--surface);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .theme-toggle .icon-sun,
+        .theme-toggle .icon-moon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Hide icons based on theme */
+        .theme-toggle .icon-moon { display: block; }
+        .theme-toggle .icon-sun { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+        [data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+            :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+        }
+
+        /* ============================================
+           BUTTONS
+           ============================================ */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-sans);
+            font-size: var(--text-small);
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow-subtle), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(184, 59, 59, 0.25);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border-strong);
+        }
+
+        .btn-secondary:hover {
+            background: var(--surface);
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        /* ============================================
+           ARTICLE CONTENT
+           ============================================ */
+        .article {
+            padding: var(--space-2xl) 0 var(--space-4xl);
+        }
+
+        .article-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .article-meta {
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--muted);
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-title {
+            margin-bottom: var(--space-lg);
+        }
+
+        .article-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-xl);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .article-content {
+            max-width: var(--container-narrow);
+            margin: 0 auto;
+            padding: 0 var(--space-lg);
+        }
+
+        .section {
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section h2 {
+            margin-bottom: var(--space-lg);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--primary);
+        }
+
+        .section p {
+            margin-bottom: var(--space-md);
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .section ul, .section ol {
+            margin-bottom: var(--space-lg);
+            padding-left: var(--space-xl);
+        }
+
+        .section li {
+            margin-bottom: var(--space-sm);
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ============================================
+           PROMPT CARDS
+           ============================================ */
+        .prompt-grid {
+            display: grid;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .prompt-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            transition: border-color var(--transition-normal), transform var(--transition-normal);
+        }
+
+        .prompt-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .prompt-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+        }
+
+        .prompt-card .use-case {
+            font-size: var(--text-small);
+            color: var(--muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .prompt-text {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-small);
+            color: var(--text);
+            margin-bottom: var(--space-sm);
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .copy-btn {
+            font-size: var(--text-meta);
+            padding: 0.5rem 1rem;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        /* ============================================
+           COMPARISON TABLE
+           ============================================ */
+        .comparison-table {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: var(--space-xl);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: var(--space-md);
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comparison-table th {
+            background: var(--bg);
+            font-family: var(--font-serif);
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        .comparison-table td {
+            color: var(--text-secondary);
+            font-size: var(--text-small);
+            line-height: 1.6;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* ============================================
+           CHALLENGE BOX
+           ============================================ */
+        .challenge-box {
+            background: var(--primary-light);
+            border: 1px solid var(--primary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            margin: var(--space-xl) 0;
+        }
+
+        .challenge-box h3 {
+            color: var(--primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .challenge-box p {
+            color: var(--text);
+            margin-bottom: var(--space-lg);
+        }
+
+        .challenge-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .challenge-list li {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: var(--space-md);
+            margin-bottom: var(--space-sm);
+            color: var(--text);
+            position: relative;
+            padding-left: var(--space-2xl);
+        }
+
+        .challenge-list li::before {
+            content: attr(data-day);
+            position: absolute;
+            left: var(--space-md);
+            top: var(--space-md);
+            font-family: var(--font-mono);
+            font-size: var(--text-meta);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* ============================================
+           CTA SECTION
+           ============================================ */
+        .cta-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin: var(--space-3xl) 0;
+        }
+
+        .cta-section h3 {
+            margin-bottom: var(--space-md);
+        }
+
+        .cta-section p {
+            color: var(--text-secondary);
+            margin: 0 auto var(--space-lg);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 640px) {
+            .container, .container-narrow {
+                padding: 0 var(--space-md);
+            }
+
+            .article-content {
+                padding: 0 var(--space-md);
+            }
+
+            .header-nav {
+                gap: var(--space-md);
+            }
+
+            .comparison-table {
+                font-size: var(--text-meta);
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: var(--space-sm);
+            }
+
+            .challenge-list li {
+                padding-left: var(--space-lg);
+            }
+
+            .challenge-list li::before {
+                left: var(--space-sm);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="https://beginnerai-quiz.vercel.app" class="logo">BeginnerAI</a>
+                <nav class="header-nav">
+                    <a href="https://beginnerai-quiz.vercel.app" class="btn btn-secondary">← Back to Quiz</a>
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                        <svg class="icon-moon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                        </svg>
+                        <svg class="icon-sun" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                        </svg>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <article class="article">
+            <div class="article-header">
+                <div class="article-meta">Beginner Level Resource</div>
+                <h1 class="article-title">Your AI Starting Point</h1>
+                <p class="article-subtitle">Everything you need to go from AI beginner to confident user in your first week. No technical jargon, just practical steps that work.</p>
+            </div>
+
+            <div class="article-content">
+                <section class="section">
+                    <h2>What AI Actually Is</h2>
+                    <p>Forget the sci-fi movies and tech buzzwords. AI tools like ChatGPT are simply very smart text predictors that happen to be incredibly useful.</p>
+                    
+                    <p><strong>Think of AI as a Swiss Army knife for text tasks:</strong></p>
+                    <ul>
+                        <li>It can write, edit, and improve any kind of text</li>
+                        <li>It can explain complex topics in simple terms</li>
+                        <li>It can brainstorm ideas and solve problems</li>
+                        <li>It can analyze information and spot patterns</li>
+                        <li>It works 24/7 and never gets tired or annoyed</li>
+                    </ul>
+
+                    <p>The key insight: AI is not magic, it's a tool. Like any tool, the results depend on how you use it. Good inputs get good outputs.</p>
+                </section>
+
+                <section class="section">
+                    <h2>Setting Up ChatGPT — Your First Conversation</h2>
+                    
+                    <p><strong>Step 1:</strong> Go to <a href="https://chat.openai.com" target="_blank">chat.openai.com</a> and create a free account.</p>
+                    
+                    <p><strong>Step 2:</strong> Start with this exact conversation to test it out:</p>
+                    
+                    <div class="prompt-card">
+                        <h4>Your First Prompt</h4>
+                        <div class="prompt-text">Hi! I'm new to AI. Can you explain what you are and how I can use you effectively? Keep it simple and practical.</div>
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                    </div>
+
+                    <p><strong>Step 3:</strong> After you get a response, try this follow-up:</p>
+                    
+                    <div class="prompt-card">
+                        <h4>Follow-up Question</h4>
+                        <div class="prompt-text">Can you give me 3 specific examples of how someone in my job could use AI to save time?</div>
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                    </div>
+
+                    <p>That's it! You've just had your first AI conversation. Notice how it responds naturally and provides useful information.</p>
+                </section>
+
+                <section class="section">
+                    <h2>10 Copy-Paste Prompts for Everyday Tasks</h2>
+                    <p>These prompts work immediately. Just copy, paste, and add your specific details where indicated.</p>
+
+                    <div class="prompt-grid">
+                        <div class="prompt-card">
+                            <h4>Email Writing</h4>
+                            <div class="use-case">Professional emails, responses, follow-ups</div>
+                            <div class="prompt-text">Write a professional email about [TOPIC]. The tone should be [FRIENDLY/FORMAL/URGENT]. Key points to include:
+- [POINT 1]
+- [POINT 2]
+- [POINT 3]</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Summarizing Long Content</h4>
+                            <div class="use-case">Articles, reports, meetings, documents</div>
+                            <div class="prompt-text">Summarize this content in 3 bullet points, focusing on the most important takeaways:
+
+[PASTE CONTENT HERE]</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Brainstorming Ideas</h4>
+                            <div class="use-case">Projects, solutions, creative thinking</div>
+                            <div class="prompt-text">I need to [DESCRIBE YOUR GOAL]. Give me 10 creative ideas, ranging from simple to innovative. For each idea, include one sentence explaining why it could work.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Research & Fact-Finding</h4>
+                            <div class="use-case">Quick research, fact-checking, learning</div>
+                            <div class="prompt-text">Explain [TOPIC] in simple terms. Include:
+- What it is and why it matters
+- 3 key facts I should know
+- How it might affect [MY SPECIFIC CONTEXT]</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Improving Existing Text</h4>
+                            <div class="use-case">Editing, proofreading, clarity</div>
+                            <div class="prompt-text">Improve this text to make it clearer and more engaging. Keep the same meaning but make it flow better:
+
+[PASTE YOUR TEXT HERE]</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Planning & Organization</h4>
+                            <div class="use-case">Project planning, schedules, workflows</div>
+                            <div class="prompt-text">Create a step-by-step plan for [YOUR PROJECT/GOAL]. Include timeline estimates and potential obstacles to watch for. I have [TIME FRAME] to complete this.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Problem Solving</h4>
+                            <div class="use-case">Troubleshooting, decision-making</div>
+                            <div class="prompt-text">I'm facing this problem: [DESCRIBE PROBLEM]
+
+Help me think through this systematically:
+- What are the root causes?
+- What are 3 potential solutions?
+- What are the pros and cons of each?</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Learning New Topics</h4>
+                            <div class="use-case">Skill development, education, understanding</div>
+                            <div class="prompt-text">I want to learn about [TOPIC]. Create a beginner-friendly learning plan with:
+- 5 key concepts I should understand first
+- Recommended learning sequence
+- Practical exercises I can try</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Meeting Preparation</h4>
+                            <div class="use-case">Agenda creation, talking points</div>
+                            <div class="prompt-text">I have a meeting about [TOPIC] with [AUDIENCE]. Help me prepare:
+- 5 key points I should cover
+- Questions I should ask
+- Potential objections and how to address them</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+
+                        <div class="prompt-card">
+                            <h4>Creative Writing & Content</h4>
+                            <div class="use-case">Social posts, headlines, creative content</div>
+                            <div class="prompt-text">Write [SOCIAL POST/HEADLINE/CONTENT TYPE] about [TOPIC]. The audience is [DESCRIBE AUDIENCE]. Tone should be [DESCRIBE TONE]. Include a clear call-to-action.</div>
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2>Understanding Different LLMs</h2>
+                    <p>Not all AI tools are the same. Here's when to use what:</p>
+
+                    <div class="comparison-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>AI Tool</th>
+                                    <th>Best For</th>
+                                    <th>Key Strengths</th>
+                                    <th>When to Use</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>ChatGPT</strong></td>
+                                    <td>General tasks, writing, conversation</td>
+                                    <td>Most user-friendly, great at explanations</td>
+                                    <td>Your default choice for most tasks</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Claude</strong></td>
+                                    <td>Long documents, analysis, coding</td>
+                                    <td>Handles large amounts of text well</td>
+                                    <td>When working with long reports or complex analysis</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Gemini</strong></td>
+                                    <td>Research, current events, Google integration</td>
+                                    <td>Access to current web information</td>
+                                    <td>When you need up-to-date information</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>GPT-4</strong></td>
+                                    <td>Complex reasoning, professional work</td>
+                                    <td>Most advanced reasoning capabilities</td>
+                                    <td>Important work that requires highest quality</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p><strong>Pro tip:</strong> Start with ChatGPT for everything. Once you're comfortable, try the others for specific use cases.</p>
+                </section>
+
+                <div class="challenge-box">
+                    <h3>🎯 Your First Week Challenge</h3>
+                    <p>Complete one AI task each day for 7 days. By the end, using AI will feel as natural as using Google.</p>
+                    
+                    <div class="challenge-list">
+                        <div data-day="Day 1">Ask ChatGPT to help you write a professional email you need to send</div>
+                        <div data-day="Day 2">Have it summarize a long article or report you've been meaning to read</div>
+                        <div data-day="Day 3">Use it to brainstorm solutions to a current work problem</div>
+                        <div data-day="Day 4">Ask it to explain a topic you've always wanted to understand better</div>
+                        <div data-day="Day 5">Have it help you plan your next project or goal</div>
+                        <div data-day="Day 6">Use it to improve a piece of writing you've already created</div>
+                        <div data-day="Day 7">Try a completely new use case based on your week's experience</div>
+                    </div>
+                    
+                    <p><strong>Success metric:</strong> By day 7, you should feel confident starting a conversation with AI about any topic.</p>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Ready to Level Up?</h3>
+                    <p>You've got the basics down. Now learn advanced AI techniques, automation workflows, and how to build real solutions with AI tools.</p>
+                    <a href="https://beginnerai.beehiiv.com/subscribe" target="_blank" class="btn btn-primary">Subscribe to BeginnerAI Newsletter →</a>
+                    <p style="font-size: var(--text-small); color: var(--muted); margin-top: var(--space-md);">Weekly builds, tutorials, and AI tools that actually matter</p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <script>
+        // Theme toggle functionality
+        function initTheme() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            
+            themeToggle.addEventListener('click', () => {
+                const currentTheme = document.documentElement.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                document.documentElement.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+        }
+
+        // Copy prompt functionality
+        function copyPrompt(button) {
+            const promptText = button.previousElementSibling.textContent;
+            navigator.clipboard.writeText(promptText).then(() => {
+                const originalText = button.textContent;
+                button.textContent = 'Copied!';
+                button.style.background = 'var(--success)';
+                button.style.color = '#fff';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = '';
+                    button.style.color = '';
+                }, 2000);
+            });
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', initTheme);
+    </script>
+</body>
+</html>

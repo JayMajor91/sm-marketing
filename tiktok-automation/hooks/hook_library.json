@@ -1,0 +1,213 @@
+{
+  "hooks": [
+    {
+      "id": 1,
+      "category": "curiosity",
+      "template": "Most marketers don't know this AI trick exists",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "category": "contrarian",
+      "template": "Stop using ChatGPT like this (do this instead)",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "category": "listicle",
+      "template": "5 AI tools that replaced my marketing team",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "category": "before_after",
+      "template": "My marketing before AI vs after AI",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 5,
+      "category": "hack",
+      "template": "This AI hack saves me 10 hours/week",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 6,
+      "category": "pov",
+      "template": "POV: You automated your entire marketing with AI",
+      "uses": 2,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 7,
+      "category": "question",
+      "template": "Why are marketers still doing this manually?",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 8,
+      "category": "secret",
+      "template": "The AI tool agencies don't want you to know about",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 9,
+      "category": "tutorial",
+      "template": "How to build an AI marketing system in 30 minutes",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 10,
+      "category": "result",
+      "template": "I got 50 leads in 24 hours using only AI",
+      "uses": 2,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 11,
+      "category": "trend",
+      "template": "This AI trend will change marketing forever",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 12,
+      "category": "mistake",
+      "template": "The #1 mistake marketers make with AI",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 13,
+      "category": "unpopular_opinion",
+      "template": "Unpopular opinion: AI will replace 80% of marketing jobs",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 14,
+      "category": "comparison",
+      "template": "Free AI tools vs paid AI tools for marketing",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 15,
+      "category": "story",
+      "template": "I built a $10K/month business using only AI tools",
+      "uses": 2,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 16,
+      "category": "challenge",
+      "template": "I automated my marketing for 7 days \u2014 here's what happened",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 17,
+      "category": "warning",
+      "template": "If you're not using AI for marketing in 2026, you're already behind",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 18,
+      "category": "reveal",
+      "template": "How I write 30 days of content in 1 hour with AI",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 19,
+      "category": "shortcut",
+      "template": "The 3-step AI workflow that 10x'd my leads",
+      "uses": 0,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    },
+    {
+      "id": 20,
+      "category": "fomo",
+      "template": "Every marketer will be using this AI tool by 2027",
+      "uses": 1,
+      "total_views": 0,
+      "avg_engagement": 0,
+      "status": "active"
+    }
+  ],
+  "categories": [
+    "curiosity",
+    "contrarian",
+    "listicle",
+    "before_after",
+    "hack",
+    "pov",
+    "question",
+    "secret",
+    "tutorial",
+    "result",
+    "trend",
+    "mistake",
+    "unpopular_opinion",
+    "comparison",
+    "story",
+    "challenge",
+    "warning",
+    "reveal",
+    "shortcut",
+    "fomo"
+  ],
+  "rotation_rules": {
+    "new_hooks_per_batch": 2,
+    "proven_hooks_per_batch": 3,
+    "evaluation_after_uses": 3,
+    "kill_below_percentile": 25,
+    "boost_above_percentile": 75
+  }
+}
